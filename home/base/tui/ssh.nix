@@ -21,6 +21,9 @@ let
     ControlMaster = "auto";
     ControlPersist = "30m";
     ServerAliveInterval = 15;
+    # Servers ask the forwarded agent for sudo
+    # (modules/nixos/server/ssh-agent-sudo.nix).
+    ForwardAgent = true;
   };
 in
 {
@@ -53,13 +56,14 @@ in
         ServerAliveCountMax = 3;
         HashKnownHosts = false;
         UserKnownHostsFile = "~/.ssh/known_hosts";
-        # A connection reused within 30 s needs no new touch.
-        ControlMaster = "auto";
         ControlPath = "~/.ssh/master-%r@%n:%p";
-        ControlPersist = "30s";
       };
 
       "github.com" = {
+        # A connection reused within 30 s needs no new touch. Not set for every
+        # host: a reused master keeps its own agent forwarding, ignoring `-A`.
+        ControlMaster = "auto";
+        ControlPersist = "30s";
         # WA-028: pinned to IPv4 until the mihomo v6 fake-ip pool is proven here
         AddressFamily = "inet";
         HostName = "ssh.github.com";
@@ -68,20 +72,9 @@ in
         IdentitiesOnly = true;
       };
 
-      "192.168.*" = {
-        ForwardAgent = true;
-      }
-      // lanHost;
+      "192.168.*" = lanHost;
     }
-    # Aliases forward the agent like their addresses do; servers ask it for sudo
-    # (modules/nixos/server/ssh-agent-sudo.nix).
-    // lib.genAttrs (builtins.attrNames myvars.networking.hostsAddr) (
-      _:
-      {
-        ForwardAgent = true;
-      }
-      // lanHost
-    );
+    // lib.genAttrs (builtins.attrNames myvars.networking.hostsAddr) (_: lanHost);
   };
 
   # Keep ~/.ssh/config a real, user-owned file rather than a /nix/store symlink.
