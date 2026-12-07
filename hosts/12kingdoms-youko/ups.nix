@@ -35,10 +35,8 @@
     listenAddress = "127.0.0.1";
     port = 9199;
     nutServer = "127.0.0.1";
-
-    # The NixOS module omits --nut.vars_enable when nutVariables is empty, but the exporter needs
-    # an explicitly empty value to export every numeric NUT variable.
-    extraFlags = [ "--nut.vars_enable=" ];
+    # Empty exports every numeric NUT variable.
+    nutVariables = [ ];
   };
 
   systemd.services.prometheus-nut-exporter = {

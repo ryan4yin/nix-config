@@ -37,7 +37,7 @@ in
     listenAddress = exporter.listenAddress;
     port = exporter.port;
     nutServer = exporter.nutServer;
-    exportsAllNumericVariables = builtins.elem "--nut.vars_enable=" exporter.extraFlags;
+    exportsAllNumericVariables = exporter.nutVariables == [ ];
     startsAfterNut =
       builtins.elem "upsd.service" exporterService.after
       && builtins.elem "upsdrv.service" exporterService.after;
