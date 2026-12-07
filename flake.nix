@@ -21,12 +21,12 @@
     # https://hydra.nixos.org/jobset/nixpkgs/unstable
     # update via nix flake update nixpkgs --override-input nixpkgs github:NixOS/nixpkgs/<commit-hash>
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    # Pinned to release tag v2.4.2 (not a branch); bump deliberately when needed.
+    # Pinned to release tag v2.5.0 (not a branch); bump deliberately when needed.
     fcitx5-vinput = {
-      url = "github:xifan2333/fcitx5-vinput/v2.4.2";
+      url = "github:xifan2333/fcitx5-vinput/v2.5.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # ryan4yin/nixpkgs fork for the `.agents/skills/nixpkgs-patched` workflow.
     nixpkgs-patched.url = "github:ryan4yin/nixpkgs/nixos-unstable-patched";
@@ -35,12 +35,12 @@
     # NixOS MicroVMs -- run the VMs directly on the hosts, replacing the former KubeVirt
     # Pinned to a reviewed commit: the newest tag (v0.5.0, 2024) is far behind main.
     microvm = {
-      url = "github:microvm-nix/microvm.nix/194a254693f49af939a2b53d04982bd4b276fdb3";
+      url = "github:microvm-nix/microvm.nix/b3d2faec8b67921d5ddbd424c52bef040f5d17d7";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # for macos
-    # nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
+    # nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-26.11-darwin";
     nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     nix-darwin = {
       url = "github:lnl7/nix-darwin";
@@ -50,7 +50,7 @@
     # home-manager, used for managing user configuration
     home-manager = {
       url = "github:nix-community/home-manager/master";
-      # url = "github:nix-community/home-manager/release-26.05";
+      # url = "github:nix-community/home-manager/release-26.11";
 
       # The `follows` keyword in inputs is used for inheritance.
       # Here, `inputs.nixpkgs` of home-manager is kept consistent with the `inputs.nixpkgs` of the current flake,
@@ -126,7 +126,7 @@
 
     # Pinned to a reviewed commit: release tags lag main by months.
     nixos-apple-silicon = {
-      url = "github:nix-community/nixos-apple-silicon/ce7d0925860cf29d686b24ea5798f3a02676b4f7";
+      url = "github:nix-community/nixos-apple-silicon/63771ad9cbd476931681191c1b93cd9a8a497dc0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -169,7 +169,7 @@
     };
     # Third-party skills pinned to a tag or commit; bump deliberately.
     humanizer = {
-      url = "github:blader/humanizer/v3.1.0";
+      url = "github:blader/humanizer/v4.0.0";
       flake = false;
     };
     ponytail = {

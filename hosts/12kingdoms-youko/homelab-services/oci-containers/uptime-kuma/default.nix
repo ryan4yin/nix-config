@@ -1,6 +1,6 @@
 { ... }:
 {
-  # https://github.com/NixOS/nixpkgs/blob/nixos-26.05/nixos/modules/virtualisation/oci-containers.nix
+  # https://github.com/NixOS/nixpkgs/blob/nixos-26.11/nixos/modules/virtualisation/oci-containers.nix
   virtualisation.oci-containers.containers = {
     # check its logs via `journalctl -u podman-uptime-kuma`
     #
