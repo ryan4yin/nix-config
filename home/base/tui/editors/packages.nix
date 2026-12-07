@@ -1,5 +1,6 @@
 {
   pkgs,
+  pkgs-stable,
   ...
 }:
 {
@@ -24,7 +25,7 @@
         actionlint # GitHub Actions linter
 
         #-- dockerfile
-        hadolint # Dockerfile linter
+        pkgs-stable.hadolint # Dockerfile linter; unstable's spdx dep fails with GHC 9.12 (WA-054)
         dockerfile-language-server
 
         #-- markdown

@@ -52,7 +52,7 @@
   environment.systemPackages = [
     pkgs.rocmPackages.rocm-smi
     pkgs.rocmPackages.rocminfo
-    pkgs.nvtopPackages.full
+    pkgs.nvtop
   ];
 
   # Cap both cards at 250 W to quiet their fans; the smaller power draw is a side effect. Measured on

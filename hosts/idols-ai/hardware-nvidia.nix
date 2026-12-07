@@ -68,7 +68,7 @@
 
   # GPU monitoring: CUDA btop, nvtop, and the community nvidia_gpu_exporter.
   modules.btop.package = pkgs.btop-cuda;
-  environment.systemPackages = [ pkgs.nvtopPackages.full ];
+  environment.systemPackages = [ pkgs.nvtop ];
   # LAN-bound like node/smartctl in modules/nixos/base/monitoring.nix: the
   # socket must not exist on tailscale0/br0 even if the firewall regresses.
   services.prometheus.exporters.nvidia-gpu = {
