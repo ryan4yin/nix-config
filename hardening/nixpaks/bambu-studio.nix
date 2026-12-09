@@ -5,6 +5,7 @@
   buildEnv,
   makeDesktopItem,
   runCommandLocal,
+  nvidiaZink ? false,
   ...
 }:
 let
@@ -22,9 +23,19 @@ let
       # The Agora SDK used by the printer camera preview aborts when
       # PulseAudio initialization fails.
       slicer.enablePulse = true;
-      # Work around wxWidgets HiDPI text clipping under fractional scaling.
-      # https://github.com/bambulab/BambuStudio/issues/4959
-      bubblewrap.env.GDK_DPI_SCALE = "0.8";
+      bubblewrap.env = {
+        # Work around wxWidgets HiDPI text clipping under fractional scaling.
+        # https://github.com/bambulab/BambuStudio/issues/4959
+        GDK_DPI_SCALE = "0.8";
+      }
+      # NVIDIA 620's OpenGL leaves the 3D viewport blank (WA-055); render through
+      # Mesa Zink on the NVIDIA Vulkan driver instead.
+      // lib.optionalAttrs nvidiaZink {
+        __EGL_VENDOR_LIBRARY_FILENAMES = "/run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json";
+        __GLX_VENDOR_LIBRARY_NAME = "mesa";
+        MESA_LOADER_DRIVER_OVERRIDE = "zink";
+        GALLIUM_DRIVER = "zink";
+      };
     };
   };
   exe = lib.getExe wrapped.config.script;

@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   pkgs-master,
   pkgs-stable,
@@ -53,7 +54,9 @@ in
         microsoft-edge = wrapper super ./microsoft-edge.nix;
         foliate = wrapper super ./foliate.nix;
         krita = wrapper pkgs-stable ./krita.nix;
-        bambu-studio = wrapper pkgs-master ./bambu-studio.nix;
+        bambu-studio = pkgs-master.callPackage ./bambu-studio.nix (
+          callArgs // { nvidiaZink = builtins.elem "nvidia" config.services.xserver.videoDrivers; }
+        );
         orca-slicer = wrapper pkgs-master ./orca-slicer.nix;
         zoom = wrapper super ./zoom.nix;
         remmina = wrapper super ./remmina.nix;
