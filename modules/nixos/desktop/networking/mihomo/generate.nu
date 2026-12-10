@@ -421,9 +421,8 @@ def main [
   let generated_groups = ($region_groups ++ $other_groups ++ $all_group)
   let imported_rules = ($entries | each { |e| $e.rules } | flatten)
   let imported_targets = ($imported_rules | each { |r| rule-target $r } | uniq)
-  let follow_proxy = ($spec | get -o imported_select_defaults_to_proxy | default false)
   let imported_groups = ($entries | each { |e| $e.groups } | flatten | each { |g|
-    if $follow_proxy and ($g.type == "select") and ($g.name in $imported_targets) {
+    if ($g.type == "select") and ($g.name in $imported_targets) {
       $g | upsert proxies ((["PROXY"] ++ ($g | get -o proxies | default [])) | uniq)
     } else {
       $g

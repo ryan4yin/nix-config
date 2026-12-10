@@ -21,9 +21,6 @@ rules:
   # - DOMAIN-SUFFIX,download.example.com,PROXY
   # - PROCESS-NAME,some-app,DIRECT
 
-# Default imported site selectors to PROXY; saved dashboard selections still win.
-# imported_select_defaults_to_proxy: true
-
 # Keep on unless an app misbehaves under TUN (WeChat and office suites usually).
 tun_strict_route: true
 
