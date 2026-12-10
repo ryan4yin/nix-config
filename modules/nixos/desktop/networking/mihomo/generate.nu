@@ -423,6 +423,7 @@ def main [
   let imported_targets = ($imported_rules | each { |r| rule-target $r } | uniq)
   let imported_groups = ($entries | each { |e| $e.groups } | flatten | each { |g|
     if ($g.type == "select") and ($g.name in $imported_targets) {
+      # Mihomo uses the first choice unless a dashboard selection was saved; keep the other choices for per-site overrides.
       $g | upsert proxies ((["PROXY"] ++ ($g | get -o proxies | default [])) | uniq)
     } else {
       $g
