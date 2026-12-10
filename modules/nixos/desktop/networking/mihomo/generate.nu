@@ -419,7 +419,16 @@ def main [
   )
   let all_group = [{ name: "🌐 全部地区", type: "select", use: $names }]
   let generated_groups = ($region_groups ++ $other_groups ++ $all_group)
-  let imported_groups = ($entries | each { |e| $e.groups } | flatten)
+  let imported_rules = ($entries | each { |e| $e.rules } | flatten)
+  let imported_targets = ($imported_rules | each { |r| rule-target $r } | uniq)
+  let imported_groups = ($entries | each { |e| $e.groups } | flatten | each { |g|
+    if ($g.type == "select") and ($g.name in $imported_targets) {
+      # Mihomo uses the first choice unless a dashboard selection was saved; keep the other choices for per-site overrides.
+      $g | upsert proxies ((["PROXY"] ++ ($g | get -o proxies | default [])) | uniq)
+    } else {
+      $g
+    }
+  })
   # an imported group with the same name wins; dropping ours still leaves a
   # usable config, failing would not
   let taken = (
@@ -464,7 +473,6 @@ def main [
   let priv_rules = ($priv | each { |d| private-rule $d } | where { |x| $x != null })
   let priv_filters = ($priv | each { |d| private-filter $d } | where { |x| $x != null })
   let user_rules = (sanitize-rules ($spec | get -o rules | default []) "sources.rules")
-  let imported_rules = ($entries | each { |e| $e.rules } | flatten)
 
   let excluded = ($spec | get -o tun_exclude_process | default [])
   # evaluation order: private hosts, hand-written rules, provider rules, policy tail
