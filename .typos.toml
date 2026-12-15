@@ -77,4 +77,7 @@ extend-ignore-re = [
   # dictionary wants "are".
   "aer",
   "AER",
+
+  # Mesa's Zink driver (Vulkan on OpenGL); the dictionary wants "Zinc".
+  "Zink",
 ]
