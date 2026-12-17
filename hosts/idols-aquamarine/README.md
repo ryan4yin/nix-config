@@ -305,12 +305,17 @@ re-enroll that machine's TPM2 slot — see `../idols-ai/README.md`.
 
 ## Idle suspend
 
-`autosuspend` checks every minute and suspends into S3 after 60 minutes without an active user
+`autosuspend` checks every minute and suspends into S3 after 150 minutes without an active user
 session, meaningful CPU load, or an established connection to one of the request-serving ports:
 `18080` (ASR), `63081` (llama-swap/Strata), `63083`/`63084` (MagPie), and `65002` (direct Strata).
 It calls `systemctl suspend`, so systemd sleep inhibitors are also honored. Wake-on-LAN is armed by
 the host's `systemd.network.links` configuration; see
 [`docs/wake-on-lan.md`](../../docs/wake-on-lan.md). No separate WoL service is needed.
+
+`wake-daily.timer` wakes the host from S3 at 08:30 every day (`WakeSystem=true` arms the RTC via the
+kernel alarmtimer, verified 2026-12-16: the host suspended at 20:47:39 and resumed at 20:50:44 for a
+20:50:36 alarm). It cannot power on a shut-down host. After the wake the idle rules above still
+apply, so the host returns to S3 after two and a half hours without activity.
 
 The daemon resets its idle timer after resume, so a wake does not immediately go back to sleep. To
 keep the host awake during maintenance:
