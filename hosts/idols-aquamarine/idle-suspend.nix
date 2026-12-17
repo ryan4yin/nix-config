@@ -4,7 +4,7 @@
   ...
 }:
 let
-  idleMinutes = 60;
+  idleMinutes = 150;
 in
 {
   services.autosuspend = {
@@ -50,6 +50,23 @@ in
         class = "ActiveConnection";
         ports = "63083,63084";
       };
+    };
+  };
+
+  # Wake the host from S3 every morning. systemd's WakeSystem arms the RTC via
+  # the kernel alarmtimer, so it resumes a suspended host but cannot power on a
+  # shut-down one.
+  systemd.services.wake-daily = {
+    description = "Morning wake of aquamarine";
+    serviceConfig.Type = "oneshot";
+    script = "true";
+  };
+  systemd.timers.wake-daily = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "*-*-* 08:30:00";
+      AccuracySec = "1s";
+      WakeSystem = true;
     };
   };
 }
