@@ -743,11 +743,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796009691,
-        "narHash": "sha256-99/P5NFEQnSpXeTzilWdjkMavf2NISDEqNd6BFY1WNQ=",
+        "lastModified": 1797468119,
+        "narHash": "sha256-3VDclIfT9L5mNs5zOVM2IlNwpXBXcpL1AzVAZQriWRY=",
         "owner": "ryan4yin",
         "repo": "nur-packages",
-        "rev": "03d5f5fd14b7f9adc26413485696c173947e1229",
+        "rev": "04d8811f2457b0afba09a42b99f4a11c95af8ae6",
         "type": "github"
       },
       "original": {
