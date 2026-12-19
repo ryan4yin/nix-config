@@ -1,4 +1,9 @@
-{ lib, myvars, ... }:
+{
+  lib,
+  myvars,
+  pkgs,
+  ...
+}:
 let
   cacheDir = "/data/apps/nix-cache-proxy";
   inherit (myvars.ports) youkoNixCacheProxy;
@@ -13,7 +18,11 @@ let
     proxy_ssl_trusted_certificate /etc/ssl/certs/ca-bundle.crt;
 
     proxy_cache nix_cache;
-    proxy_cache_key "$scheme$request_method$host$request_uri";
+    # Fetch and cache in slices: an upstream connection dropped mid-NAR then
+    # costs one slice, not a restart of the whole file.
+    slice 16m;
+    proxy_set_header Range $slice_range;
+    proxy_cache_key "$scheme$request_method$host$request_uri$slice_range";
     proxy_cache_valid 200 206 30d;
     proxy_cache_valid 404 1m;
     proxy_cache_lock on;
@@ -49,6 +58,7 @@ in
 {
   services.nginx = {
     enable = true;
+    package = pkgs.nginx.override { withSlice = true; };
 
     appendHttpConfig = ''
       proxy_cache_path ${cacheDir}

@@ -21,6 +21,10 @@ in
     && builtins.elem "https://cache.numtide.com" substituters
     && builtins.elem "https://ryan4yin.cachix.org" substituters;
   cacheLivesOnDataVolume = lib.hasInfix "/data/apps/nix-cache-proxy" nginx.appendHttpConfig;
+  sliceModuleBuilt = builtins.elem "--with-http_slice_module" nginx.package.configureFlags;
+  nixosFetchSliced =
+    lib.hasInfix "slice 16m;"
+      nginx.virtualHosts."nix-cache-proxy".locations."/cache.nixos.org/".extraConfig;
   nixosUpstream = nginx.virtualHosts."nix-cache-proxy".locations."/cache.nixos.org/".proxyPass;
   numtideUpstream = nginx.virtualHosts."nix-cache-proxy".locations."/cache.numtide.com/".proxyPass;
   cachixUpstream = nginx.virtualHosts."nix-cache-proxy".locations."/ryan4yin.cachix.org/".proxyPass;
