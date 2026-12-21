@@ -290,6 +290,11 @@ wildcard sockets (SSH, LLMNR/mDNS) are reachable. llama-swap's systemd user unit
 outside this repository, therefore listens on `0.0.0.0:63081`. Friends cannot wake the host from
 idle suspend; Wake-on-LAN works only on the LAN.
 
+`tailscale.nix` routes `tailscaled`'s marked UDP (`0x80000/0xff0000`) directly through the main
+router (table `100`) so STUN and WireGuard P2P bypass `suzi`, while TCP (control plane and DERP)
+stays on `main` through the proxy. `tailscale netcheck` runs unmarked and still reports `suzi`;
+verify actual endpoints with `tailscale status --peers` or `tailscale debug netmap`.
+
 ## Deploy
 
 ```bash
