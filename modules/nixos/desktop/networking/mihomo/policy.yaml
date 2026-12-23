@@ -1,8 +1,7 @@
 # Portable routing policy: nothing provider-specific lives here.
 #
-# Order matters. The generator appends these last, after the `private_domains`
-# rules, the rules from `sources.yaml` and the rules imported from your
-# subscriptions, so this file is the tail that closes every config.
+# `priority_rules` precede imported subscriptions but follow local overrides.
+# `rules` close every config after the subscriptions.
 #
 # GEOSITE categories come from meta-rules-dat on the gateway and nixpkgs'
 # v2ray-rules-dat on the desktops. `mihomo -t` validates the names: `taobao`,
@@ -80,6 +79,13 @@ tun_exclude_address:
 #       path: ./rulesets/my_list.txt
 #       interval: 86400
 rule_providers: {}
+
+priority_rules:
+  # hf-mirror.com redirects weights to cas-bridge; official Hub and CDN stay on their usual route.
+  - DOMAIN-SUFFIX,modelscope.cn,DIRECT
+  - DOMAIN-SUFFIX,hf-mirror.com,DIRECT
+  - DOMAIN-SUFFIX,hf-mirror.net,DIRECT
+  - DOMAIN,cas-bridge.xethub.hf.co,DIRECT
 
 rules:
   - GEOSITE,private,DIRECT
