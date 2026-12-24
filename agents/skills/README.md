@@ -51,6 +51,10 @@ which the global rules forbid. This one calls the `ctx7` that Home Manager insta
 version: 0.5.12 has no `--language`, which upstream documents. Re-check `ctx7 --help` when nixpkgs
 bumps it.
 
+`cloud-profile-isolation` binds every AWS, Google Cloud, Kubernetes, Helm, and related command to an
+explicit session profile or context, so concurrent agent sessions do not depend on shared
+default/current state.
+
 `review-comments-and-docs` reviews documentation, inline comments, and API contracts for accuracy,
 reader context, scope, and duplication. It preserves intentional history and safety information;
 [behavioral fixtures](../evals/review-comments-and-docs/README.md) test those boundaries. Its
