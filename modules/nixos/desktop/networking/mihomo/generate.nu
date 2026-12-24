@@ -10,8 +10,7 @@
 
 const HEALTH_URL = "https://www.gstatic.com/generate_204"
 
-# The portable tail -- dns fake-ip-filter entries, optional rule-providers and
-# the rules that close every config -- lives in policy.yaml next to this script.
+# The shared routing and DNS policy lives in policy.yaml next to this script.
 
 # ---------------------------------------------------------------------------
 # small helpers
@@ -360,9 +359,9 @@ def main [
     fail $"policy file not found: ($pol)"
   }
 
-  # the portable tail: fake-ip-filter entries, optional rule-providers, rules
   let policy_doc = (open $pol)
   let policy_filters = ($policy_doc | get -o dns_filters | default [])
+  let priority = (sanitize-rules ($policy_doc | get -o priority_rules | default []) "policy.priority_rules")
   let policy_rules = (sanitize-rules ($policy_doc | get -o rules | default []) "policy.yaml" true)
   let policy_rp = ($policy_doc | get -o rule_providers | default {})
   let node_groups = ($policy_doc | get -o node_groups | default [])
@@ -475,8 +474,7 @@ def main [
   let user_rules = (sanitize-rules ($spec | get -o rules | default []) "sources.rules")
 
   let excluded = ($spec | get -o tun_exclude_process | default [])
-  # evaluation order: private hosts, hand-written rules, provider rules, policy tail
-  let body_rules = ($priv_rules ++ $user_rules.ok ++ $imported_rules ++ $policy_rules.ok)
+  let body_rules = ($priv_rules ++ $user_rules.ok ++ $priority.ok ++ $imported_rules ++ $policy_rules.ok)
   # a RULE-SET pointing at a rule-provider nobody declared, or a target that
   # is not one of the final groups, makes the core refuse the whole config;
   # drop the rule and report it. This pass sees every source at once, so it
@@ -497,7 +495,7 @@ def main [
       $kept_rules = ($kept_rules ++ [$r])
     }
   }
-  let bad_rules = (($entries | each { |e| $e.bad_rules } | flatten) ++ $user_rules.bad ++ $policy_rules.bad ++ $rp_missing)
+  let bad_rules = (($entries | each { |e| $e.bad_rules } | flatten) ++ $user_rules.bad ++ $priority.bad ++ $policy_rules.bad ++ $rp_missing)
   # the core needs a catch-all; policy.yaml normally supplies it as its last rule
   let has_catch_all = ($kept_rules | last | default "" | str uppercase | str starts-with "MATCH")
   let all_rules = ($kept_rules ++ (if $has_catch_all { [] } else { ["MATCH,PROXY"] }))
@@ -576,7 +574,7 @@ def main [
   $config | to yaml | save --force $out
   ^chmod 600 $out
 
-  let breakdown = $"private ($priv_rules | length), user ($user_rules.ok | length), imported ($imported_rules | length), policy ($policy_rules.ok | length)"
+  let breakdown = $"private ($priv_rules | length), user ($user_rules.ok | length), priority ($priority.ok | length), imported ($imported_rules | length), policy ($policy_rules.ok | length)"
   print $"wrote ($out)"
   print $"  providers:         ($names | str join ', ')"
   print $"  proxy-groups:      ($groups | length)"

@@ -34,7 +34,9 @@ config before enabling the module, or the service will not start.
 | `verge-sync.nu`        | renders the same config into a Clash Verge profile (macOS)    |
 | `sources.example.yaml` | schema for `sources.yaml`                                     |
 
-Rule order: `private_domains`, your `rules`, imported rules, then `policy.yaml`, ending in `MATCH`.
+Rule order: `private_domains`, your `rules`, `priority_rules` from `policy.yaml`, imported rules,
+then `rules` from `policy.yaml` ending in `MATCH`. Model downloads precede subscription rules
+because those can proxy the entire `hf.co` domain, including weight downloads.
 
 ## Clash Verge on macOS
 
