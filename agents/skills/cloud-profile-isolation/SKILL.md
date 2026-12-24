@@ -99,7 +99,7 @@ or the user explicitly requests kubeconfig repair:
 ```sh
 gcloud container clusters get-credentials <cluster> \
   --location <location> --project <project-id> \
-  --configuration <gcloud-configuration>
+  --configuration <gcloud-configuration> --account <gcloud-account>
 
 aws eks update-kubeconfig --name <cluster> --region <region> \
   --profile <aws-profile> --alias <context> \
@@ -108,6 +108,36 @@ aws eks update-kubeconfig --name <cluster> --region <region> \
 
 These provider commands write the shared kubeconfig and may set `current-context`; they are not
 reauthorization commands. After any setup or reauthorization, rediscover and verify the mapping.
+
+## Pin a gcloud account per GKE context
+
+`get-credentials` selects an account for setup. Later, kubectl and Helm run the authentication
+plugin for the user referenced by `contexts[].context.user`. Recheck that binding after every
+regeneration because the generated entry can overwrite manual edits.
+
+For authorized setup with multiple gcloud accounts, give each account its own kubeconfig user. For
+two accounts on one cluster, use two contexts pointing to the same cluster and different users.
+Follow the target context to its user before editing. For `gke-gcloud-auth-plugin` in gcloud mode,
+manually add or update one `--account` in `users[].user.exec.args` using the verified login email.
+Preserve the other arguments and generated fields. `kubectl config set-credentials --exec-arg`
+replaces the entire argument list. If ADC or impersonation is configured, confirm the intended
+identity separately before proceeding.
+
+```yaml
+# Fragment of the selected user's exec block
+command: gke-gcloud-auth-plugin
+args:
+  - --account
+  - <gcloud-account-email>
+```
+
+Verify the identity the cluster sees for each context. Stop if it differs from the expected
+principal or cannot be verified. The active gcloud account alone cannot establish that identity.
+
+```sh
+kubectl --kubeconfig "$HOME/.kube/config" --context "$context" --namespace "$namespace" \
+  auth whoami -o jsonpath='{.status.userInfo.username}'
+```
 
 ## Verify before impact
 
