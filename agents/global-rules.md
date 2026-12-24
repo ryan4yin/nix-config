@@ -88,7 +88,10 @@ For an impactful change, follow these steps in order, scaled to its risk:
    region, and namespace explicitly. Defaults and directory names are not evidence. Reuse an earlier
    check while its evidence stays valid for this action; refresh it when the target, account,
    context, or relevant state changed, or the evidence is stale, incomplete, uncertain, or
-   contradicted. Stop on a mismatch.
+   contradicted. Stop on a mismatch. For cloud, Kubernetes, and Terraform commands, agents MUST put
+   the named account, profile, configuration, context, workspace, and namespace in the command or
+   its scoped environment. Agents MUST NOT rely on a shared `default`, `current`, or active
+   selection; discovery may inspect it, but routine operations must select the target explicitly.
 3. **Preview** with plan, diff, or dry-run where available (e.g. `terraform plan`, `kubectl diff`).
    Review the current changes; any later input change requires a new preview. When a diff already
    previews the action (e.g. an ordinary non-force branch push or an issue/PR text edit), skip a
