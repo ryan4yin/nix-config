@@ -99,7 +99,7 @@ or the user explicitly requests kubeconfig repair:
 ```sh
 gcloud container clusters get-credentials <cluster> \
   --location <location> --project <project-id> \
-  --configuration <gcloud-configuration>
+  --configuration <gcloud-configuration> --account <gcloud-account>
 
 aws eks update-kubeconfig --name <cluster> --region <region> \
   --profile <aws-profile> --alias <context> \
@@ -108,6 +108,47 @@ aws eks update-kubeconfig --name <cluster> --region <region> \
 
 These provider commands write the shared kubeconfig and may set `current-context`; they are not
 reauthorization commands. After any setup or reauthorization, rediscover and verify the mapping.
+
+## Pin a gcloud account per GKE context
+
+`get-credentials` selects an account for setup. Later, kubectl and Helm run the authentication
+plugin for the user referenced by `contexts[].context.user`. Recheck that binding after every
+regeneration because the generated entry can overwrite manual edits.
+
+During authorized GKE setup or repair, automatically pin the verified login email after each
+`get-credentials` and whenever a binding is missing. For two accounts on one cluster, use two
+contexts with separate users. Confirm the context, cluster and account mapping first.
+
+Run [the helper](scripts/pin_gke_account.py) with Python 3 and PyYAML. Set `skill_dir` to this
+skill's directory and `kubeconfig` to the exact file used for generation. Preview each mapping, then
+repeat with `--apply` only for an authorized addition. A matching binding needs no write.
+
+```sh
+python3 "$skill_dir/scripts/pin_gke_account.py" \
+  --kubeconfig "$kubeconfig" --context "$context" --account "$account"
+```
+
+The helper adds `--account` to `users[].user.exec.args` for the selected GKE user and atomically
+replaces the file with mode `0600`. Serialize edits. Stop on conflicts, shared users, plugin
+environment overrides, ADC or impersonation and confirm the intended setup. Avoid
+`kubectl config set-credentials --exec-arg`, which replaces all arguments. The resulting binding
+looks like this:
+
+```yaml
+# Fragment of the selected user's exec block
+command: gke-gcloud-auth-plugin
+args:
+  - --account
+  - <gcloud-account-email>
+```
+
+Verify the identity the cluster sees for each context. Stop if it differs from the expected
+principal or cannot be verified. The active gcloud account alone cannot establish that identity.
+
+```sh
+kubectl --kubeconfig "$kubeconfig" --context "$context" --namespace "$namespace" \
+  auth whoami -o jsonpath='{.status.userInfo.username}'
+```
 
 ## Verify before impact
 
