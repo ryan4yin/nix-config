@@ -91,7 +91,10 @@ For an impactful change, follow these steps in order, scaled to its risk:
    contradicted. Stop on a mismatch. For cloud, Kubernetes, and Terraform commands, agents MUST put
    the named account, profile, configuration, context, workspace, and namespace in the command or
    its scoped environment. Agents MUST NOT rely on a shared `default`, `current`, or active
-   selection; discovery may inspect it, but routine operations must select the target explicitly.
+   selection; discovery may inspect it, but routine operations must select the target explicitly. On
+   `AccessDenied` or equivalent, agents MUST check the target's documented PAM, JIT, or approval
+   workflow before trying another profile or identity; denial is not evidence that the target is
+   wrong.
 3. **Preview** with plan, diff, or dry-run where available (e.g. `terraform plan`, `kubectl diff`).
    Review the current changes; any later input change requires a new preview. When a diff already
    previews the action (e.g. an ordinary non-force branch push or an issue/PR text edit), skip a

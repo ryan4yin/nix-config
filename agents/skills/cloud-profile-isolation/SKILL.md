@@ -109,6 +109,23 @@ aws eks update-kubeconfig --name <cluster> --region <region> \
 These provider commands write the shared kubeconfig and may set `current-context`; they are not
 reauthorization commands. After any setup or reauthorization, rediscover and verify the mapping.
 
+## Privileged access
+
+On `AccessDenied`, recheck the explicit target and then use the organization's PAM, JIT, or approval
+workflow; do not switch profiles or identities to bypass the denial. Google Cloud has an explicit
+PAM flow:
+
+```sh
+gcloud --configuration <gcloud-configuration> alpha pam grants create \
+  --entitlement=<entitlement-id> --requested-duration="3600s" \
+  --justification="<reason>" --location=global --project=<project-id>
+```
+
+After approval, rerun the identity check and retry with the same target. AWS has no universal
+user-facing `aws pam request` command; use the organization's IAM Identity Center, JIT/PAM, or
+pre-created role workflow. `aws sso login --profile <profile>` refreshes an assigned permission set,
+but does not request new privileges.
+
 ## Pin a gcloud account per GKE context
 
 `get-credentials` selects an account for setup. Later, kubectl and Helm run the authentication
