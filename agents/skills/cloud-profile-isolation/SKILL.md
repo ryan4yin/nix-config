@@ -115,13 +115,24 @@ reauthorization commands. After any setup or reauthorization, rediscover and ver
 plugin for the user referenced by `contexts[].context.user`. Recheck that binding after every
 regeneration because the generated entry can overwrite manual edits.
 
-For authorized setup with multiple gcloud accounts, give each account its own kubeconfig user. For
-two accounts on one cluster, use two contexts pointing to the same cluster and different users.
-Follow the target context to its user before editing. For `gke-gcloud-auth-plugin` in gcloud mode,
-manually add or update one `--account` in `users[].user.exec.args` using the verified login email.
-Preserve the other arguments and generated fields. `kubectl config set-credentials --exec-arg`
-replaces the entire argument list. If ADC or impersonation is configured, confirm the intended
-identity separately before proceeding.
+During authorized GKE setup or repair, automatically pin the verified login email after each
+`get-credentials` and whenever a binding is missing. For two accounts on one cluster, use two
+contexts with separate users. Confirm the context, cluster and account mapping first.
+
+Run [the helper](scripts/pin_gke_account.py) with Python 3 and PyYAML. Set `skill_dir` to this
+skill's directory and `kubeconfig` to the exact file used for generation. Preview each mapping, then
+repeat with `--apply` only for an authorized addition. A matching binding needs no write.
+
+```sh
+python3 "$skill_dir/scripts/pin_gke_account.py" \
+  --kubeconfig "$kubeconfig" --context "$context" --account "$account"
+```
+
+The helper adds `--account` to `users[].user.exec.args` for the selected GKE user and atomically
+replaces the file with mode `0600`. Serialize edits. Stop on conflicts, shared users, plugin
+environment overrides, ADC or impersonation and confirm the intended setup. Avoid
+`kubectl config set-credentials --exec-arg`, which replaces all arguments. The resulting binding
+looks like this:
 
 ```yaml
 # Fragment of the selected user's exec block
@@ -135,7 +146,7 @@ Verify the identity the cluster sees for each context. Stop if it differs from t
 principal or cannot be verified. The active gcloud account alone cannot establish that identity.
 
 ```sh
-kubectl --kubeconfig "$HOME/.kube/config" --context "$context" --namespace "$namespace" \
+kubectl --kubeconfig "$kubeconfig" --context "$context" --namespace "$namespace" \
   auth whoami -o jsonpath='{.status.userInfo.username}'
 ```
 
