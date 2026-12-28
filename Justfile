@@ -307,12 +307,11 @@ dsh-web listen="local":
   # to stop at the LAN: without no_proxy the llama-swap endpoint (aquamarine,
   # 192.168.5.101) goes through it too. Node reads only lowercase `no_proxy` and
   # matches exact hosts, not CIDR; curl and Go do honor CIDR.
-  with-env {
-    HTTPS_PROXY: "http://127.0.0.1:7897"
-    HTTP_PROXY: "http://127.0.0.1:7897"
-    no_proxy: "localhost,127.0.0.1,::1,[::1],192.168.5.100,192.168.5.101,192.168.5.178,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
-    NO_PROXY: "localhost,127.0.0.1,::1,[::1],192.168.5.100,192.168.5.101,192.168.5.178,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
-  } { ^dsh --profile web --no-open ...$host_args }
+  let defaults = "localhost,127.0.0.1,::1,[::1],192.168.5.100,192.168.5.101,192.168.5.178,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+  # Read both spellings before Nushell folds environment keys, escaping shell input.
+  let inherited = ('{{encode_uri_component(env_var_or_default("no_proxy", "") + "," + env_var_or_default("NO_PROXY", ""))}}' | url decode)
+  let bypass = ($"($defaults),($inherited)" | split row ',' | str trim | where { |host| $host != '' } | uniq | str join ',')
+  ^env HTTPS_PROXY=http://127.0.0.1:7897 HTTP_PROXY=http://127.0.0.1:7897 $"no_proxy=($bypass)" $"NO_PROXY=($bypass)" dsh --profile web --no-open ...$host_args
 
 # Render the mihomo config from this repo and validate it with the live core.
 [linux]
