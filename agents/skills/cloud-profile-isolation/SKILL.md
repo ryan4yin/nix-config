@@ -85,8 +85,11 @@ When gcloud authorization expires, renew the named configuration, not the active
 
 ```sh
 gcloud auth list --configuration <gcloud-configuration>
-gcloud auth login --configuration <gcloud-configuration>
+gcloud auth login <account> --configuration <gcloud-configuration> --force
 ```
+
+`--force` runs the browser OAuth flow; without it, an account that already has stored credentials
+gets a terminal password reauth prompt instead.
 
 Use `--no-launch-browser` for a browserless session and follow the printed device/URL flow. Do not
 substitute `gcloud auth application-default login`; ADC is a separate credential store and must be
