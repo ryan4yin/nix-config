@@ -38,14 +38,13 @@ let
     "cache.nixos.org"
     "cache.numtide.com"
     "ryan4yin.cachix.org"
-    "mirrors.ustc.edu.cn"
   ];
   upstreamName = host: builtins.replaceStrings [ "." ] [ "_" ] host;
 
   # Reuse upstream TLS connections: Nix fetches hundreds of narinfos at once,
   # and a fresh handshake per request gets reset under that burst.
-  cacheLocation = upstream: subPath: {
-    proxyPass = "https://${upstreamName upstream}${subPath}/";
+  cacheLocation = upstream: {
+    proxyPass = "https://${upstreamName upstream}/";
     extraConfig = ''
       proxy_http_version 1.1;
       proxy_set_header Connection "";
@@ -92,14 +91,7 @@ in
         }
       ];
 
-      locations = {
-        "/cache.nixos.org/" = cacheLocation "cache.nixos.org" "";
-        "/cache.numtide.com/" = cacheLocation "cache.numtide.com" "";
-        "/ryan4yin.cachix.org/" = cacheLocation "ryan4yin.cachix.org" "";
-        # The mirror keeps the upstream path under /nix-channels/store.
-        "/mirrors.ustc.edu.cn/nix-channels/store/" =
-          cacheLocation "mirrors.ustc.edu.cn" "/nix-channels/store";
-      };
+      locations = lib.genAttrs' upstreamHosts (host: lib.nameValuePair "/${host}/" (cacheLocation host));
     };
   };
 

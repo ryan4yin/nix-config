@@ -36,7 +36,6 @@
         # The LAN cache on youko first: one machine warms it over the WAN, then
         # every other machine fetches the same paths over gigabit. A miss only
         # costs one extra hop, since the cache fetches the path itself.
-        "https://nix-cache.writefor.fun/mirrors.ustc.edu.cn/nix-channels/store"
         "https://nix-cache.writefor.fun/cache.nixos.org"
         # numtide's cache (niks3), which serves the prebuilt packages of the
         # numtide/llm-agents.nix flake input used for the AI agent CLIs.
@@ -46,8 +45,7 @@
         "https://nix-cache.writefor.fun/ryan4yin.cachix.org"
       ]
       ++ [
-        # Direct fallbacks for when youko is down; every proxied cache above also
-        # exists in the clear, so losing the LAN cache costs speed, not builds.
+        # USTC closed TLS handshakes during bursts of narinfo requests from youko.
         "https://mirrors.ustc.edu.cn/nix-channels/store"
         "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
         "https://cache.numtide.com"
