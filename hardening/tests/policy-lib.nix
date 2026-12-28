@@ -191,6 +191,7 @@ let
       checks = {
         "${name}/clearEnv" = app.bubblewrap.clearEnv;
         "${name}/dbus" = app.dbus.enable == (spec.dbus or true);
+        "${name}/noSystemDbus" = !app.dbus.system.enable;
         "${name}/noRawPipewire" = !app.bubblewrap.sockets.pipewire || (spec.allowPipewire or false);
         "${name}/noForbiddenDbus" = !lib.any forbiddenDbus app.dbus.args;
         "${name}/noBroadKeyring" =

@@ -21,9 +21,8 @@
     # https://hydra.nixos.org/jobset/nixpkgs/unstable
     # update via nix flake update nixpkgs --override-input nixpkgs github:NixOS/nixpkgs/<commit-hash>
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    # Pinned to release tag v2.5.0 (not a branch); bump deliberately when needed.
     fcitx5-vinput = {
-      url = "github:xifan2333/fcitx5-vinput/v2.5.0";
+      url = "github:vinput-universe/vinput/v3.0.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
@@ -49,12 +48,7 @@
 
     # home-manager, used for managing user configuration
     home-manager = {
-      url = "github:nix-community/home-manager/master";
-      # url = "github:nix-community/home-manager/release-26.11";
-
-      # The `follows` keyword in inputs is used for inheritance.
-      # Here, `inputs.nixpkgs` of home-manager is kept consistent with the `inputs.nixpkgs` of the current flake,
-      # to avoid problems caused by different versions of nixpkgs dependencies.
+      url = "github:nix-community/home-manager/3162f22b2dec3fb49ae04d8b03f50a3cc251f086";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -75,10 +69,9 @@
       url = "github:nix-community/preservation";
     };
 
-    # Remote deployment via SSH. Pinned to the same v0.5.0 that nixpkgs ships
-    # so the `colmenaHive` output we expose matches the CLI's schema.
+    # Match the Hive schema to the Colmena CLI shipped by nixpkgs.
     colmena = {
-      url = "github:nix-community/colmena/v0.5.0";
+      url = "github:nix-community/colmena/v0.6.0";
       inputs.nixpkgs.follows = "nixpkgs";
       # Reuse the flake's own stable nixpkgs instead of colmena's pinned copy.
       inputs.stable.follows = "nixpkgs-stable";
@@ -115,7 +108,7 @@
     };
 
     nixpak = {
-      url = "github:nixpak/nixpak";
+      url = "github:nixpak/nixpak/b85d3406420f79b4b41e964da0fca48b6a2bd90e";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -131,7 +124,7 @@
     };
 
     # AI coding agents
-    llm-agents.url = "github:numtide/llm-agents.nix";
+    llm-agents.url = "github:numtide/llm-agents.nix/175cb3f4eee2da1d1013c69de25bc2a2eec32e35";
 
     # -------------- Gaming ---------------------
 
@@ -169,11 +162,11 @@
     };
     # Third-party skills pinned to a tag or commit; bump deliberately.
     humanizer = {
-      url = "github:blader/humanizer/v4.0.0";
+      url = "github:blader/humanizer/v5.0.2";
       flake = false;
     };
     ponytail = {
-      url = "github:DietrichGebert/ponytail/v5.3.3";
+      url = "github:DietrichGebert/ponytail/v5.4.0";
       flake = false;
     };
     ########################  My own repositories  #########################################

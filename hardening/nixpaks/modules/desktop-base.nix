@@ -20,6 +20,8 @@
   };
   locale.enable = true;
   dbus = {
+    # Nixpak enables the system bus proxy independently of the session bus.
+    system.enable = false;
     policies = {
       "${config.flatpak.appId}" = "own";
       "${config.flatpak.appId}.*" = "own";

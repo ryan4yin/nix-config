@@ -10,5 +10,5 @@ in
 {
   enablesLocalAsr = builtins.elem "fcitx5-vinput" packageNames;
   enablesLitePackage = builtins.elem "fcitx5-vinput-lite" packageNames;
-  hasVinputDaemon = hm.systemd.user.services ? vinput-daemon;
+  daemonBusName = hm.systemd.user.services.vinput-daemon.Service.BusName;
 }
