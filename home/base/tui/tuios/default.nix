@@ -1,15 +1,11 @@
-{
-  config,
-  pkgs,
-  ...
-}:
+{ config, ... }:
 let
   # tuios watches config.toml and its settings page writes it back, so link the
   # checked-in file out-of-store instead of into the store.
   configDir = "${config.home.homeDirectory}/nix-config/home/base/tui/tuios";
 in
 {
-  home.packages = [ pkgs.tuios ];
+  programs.tuios.enable = true;
 
   xdg.configFile."tuios/config.toml".source =
     config.lib.file.mkOutOfStoreSymlink "${configDir}/config.toml";

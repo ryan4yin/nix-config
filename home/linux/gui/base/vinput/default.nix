@@ -52,7 +52,7 @@ in
       };
       Service = {
         Type = "dbus";
-        BusName = "org.fcitx.Vinput";
+        BusName = "org.vinput.Daemon";
         ExecStart = "${vinput}/bin/vinput-daemon";
 
         # Provider keys are `{{env.*}}` references the daemon resolves from its own environment,

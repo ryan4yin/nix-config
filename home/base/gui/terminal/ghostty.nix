@@ -16,11 +16,7 @@
 {
   programs.ghostty = {
     enable = true;
-    package =
-      if pkgs.stdenv.hostPlatform.isDarwin then
-        null # installed via Homebrew cask on darwin
-      else
-        pkgs.ghostty;
+    package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin null; # installed via Homebrew cask
     enableBashIntegration = false;
     installBatSyntax = false;
     settings = {
