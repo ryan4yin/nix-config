@@ -32,6 +32,9 @@
     powerManagement.enable = true;
   };
 
+  # Back the 4090's 24 GiB suspend image with encrypted disk instead of tmpfs.
+  boot.kernelParams = [ "nvidia.NVreg_TemporaryFilePath=/var/tmp" ];
+
   # Bound the driver's free-buffer pool for niri only: it never returns freed
   # vidmem, so niri's VRAM grows past 1 GiB (WA-039). Applies at niri's next start.
   # https://github.com/niri-wm/niri/wiki/Nvidia#high-vram-usage-fix
