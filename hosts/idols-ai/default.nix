@@ -51,6 +51,21 @@ in
   # 32G of RAM against aquamarine's 96G, so builds go to the server first.
   modules.remote-builders.enable = true;
 
+  # Bound local fallback builds when the remote builder is busy or offline.
+  nix.settings = {
+    max-jobs = 2;
+    cores = 4;
+  };
+
+  # Parallel compilers exhausted both RAM and swap and took down the desktop.
+  # Budget the whole daemon since individual builds can ignore NIX_BUILD_CORES.
+  systemd.services.nix-daemon.serviceConfig = {
+    MemoryHigh = "10G";
+    MemoryMax = "16G";
+    MemorySwapMax = "8G";
+    OOMScoreAdjust = 500;
+  };
+
   # zswap: compressed writeback cache in front of the disk swapfile, so cold
   # anonymous pages stay in RAM instead of hitting the SSD. Safe here: the disk
   # swapfile remains the real backing store, no zram deadlock structure.
