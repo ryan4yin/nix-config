@@ -50,9 +50,7 @@ cannot power-gate the card" into "the card is dead until reboot".
 Hitting it took exactly two display-class devices (the iGPU kept for the console fallback plus one
 R9700) for `amdgpu_atpx_detect()` to accept ATPX, this DSDT, and an idle dGPU with no display
 attached. With **two** R9700s installed there are three display-class devices, so that condition no
-longer holds and `amdgpu.runpm=0` may be belt-and-braces rather than a live fix; it stays because
-disabling runtime PM on an always-on host costs nothing and the failure needs a reboot to clear. The
-field comparison below predates the second card.
+longer holds. The field comparison below predates the second card.
 
 1. `amdgpu_atpx_detect()` accepts an ACPI `ATPX` method only when two VGA/display-class devices
    exist, which the iGPU plus one R9700 satisfies; this DSDT does expose `\_SB.PC00.GFX0.ATPX`, as
@@ -78,9 +76,8 @@ field comparison below predates the second card.
    `check_runtime_status()` reads `…/device/power/runtime_status`. **verified**
    ([rocm_smi.py](https://github.com/ROCm/rocm-systems/blob/rocm-7.2.3/projects/rocm-smi-lib/python_smi_tools/rocm_smi.py))
 
-**No upstream report of this exact chain was found.** Searches of the freedesktop drm/amd tracker,
-kernel Bugzilla and distro trackers found no bug matching `PEGP._OFF` + `AE_NOT_FOUND` +
-`Aborting method … ATPX` on RDNA4 desktop hardware. The nearest documents are the amd-gfx patch
+[drm/amd #4591](https://gitlab.freedesktop.org/drm/amd/-/issues/4591) reports the same missing
+methods and resume error on an ASUS Z890-F. Related reports include the amd-gfx patch
 "drm/amdgpu/soc24: reset dGPU if suspend got aborted", which handles the same `SMU … -62` tail but
 only when `adev->in_s3` is set (present in 7.2.8; it does **not** cover runtime PM), and the navi4x
 firmware SRU. **verified**
@@ -245,9 +242,11 @@ equivalent-generation consumer cards are "known to work", and never mentions
 
 ## What this repository does, and what is still open
 
-1. `hardware-amd-gpu.nix` sets `"amdgpu.runpm=0"` next to `iommu=pt`, over a `power/control=on` udev
-   rule, which would leave the driver registered as a PX client. Revisit if a BIOS update defines
-   the `_OFF`/`_ON` methods — or now that two cards may keep ATPX out of the picture (above).
+1. `hardware-amd-gpu.nix` requests BACO with `amdgpu.runpm=1`.
+   [Linux 7.3.7](https://github.com/gregkh/linux/blob/v7.3.7/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c#L629-L634)
+   selects it only on supported cards. ATPX callbacks can still fail with BACO on two-device systems
+   ([drm/amd #6221](https://gitlab.freedesktop.org/drm/amd/-/issues/6221)). If resume fails, boot
+   the previous generation with `amdgpu.runpm=0`.
 2. `iommu=pt` stays; `iommu=off` for P2P is a community claim with no AMD statement.
 3. Only `rocmPackages.clr.icd` goes into `hardware.graphics.extraPackages`: the `clr` that
    `hardware.amdgpu.opencl.enable` also adds puts its OpenCL 2.2 `libOpenCL.so.1` in

@@ -77,10 +77,8 @@ NPU/iGPU/CPU timings. A monitor plugged into the board's HDMI/DP ports still get
 (`multi-user.target`, no display manager) when SSH is unreachable.
 
 `iommu=pt` is set in [hardware-amd-gpu.nix](./hardware-amd-gpu.nix) because ROCm documents hangs on
-multi-GPU systems without IOMMU passthrough. The same file disables amdgpu runtime power management:
-this board's DSDT advertises ATPX power control that its own ACPI methods cannot deliver, so the
-first idle resume of the headless R9700 kills it until reboot. [ROCM.md](./ROCM.md) records whose
-defect that is, the supported ROCm versions, and the inference notes.
+multi-GPU systems without IOMMU passthrough. The same file requests BACO for GPU runtime power
+management. [ROCM.md](./ROCM.md) describes the board's ATPX failure and the rollback setting.
 
 ## Disk layout
 

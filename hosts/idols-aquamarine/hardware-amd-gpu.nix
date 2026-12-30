@@ -22,14 +22,8 @@
     # https://rocm.docs.amd.com/projects/install-on-linux/en/latest/reference/system-requirements.html
     "iommu=pt"
 
-    # This board's DSDT advertises ATPX power control (`\_SB.PC00.GFX0.ATPX`) but
-    # never defines the `PEG0.PEGP._OFF`/`_ON` symbols its body calls, so the first
-    # idle resume of the headless card leaves it in `runtime_status = error` until
-    # reboot; amdgpu discards the ACPI error, so the failure is silent. This is the
-    # only setting that avoids it, and it needs the iGPU kept for the console
-    # fallback to trigger at all. Root cause, kernel-source trail and the field
-    # comparison: ./ROCM.md (WA-032).
-    "amdgpu.runpm=0"
+    # Request BACO because this board's ATPX power methods fail on resume (WA-032).
+    "amdgpu.runpm=1"
 
     # The driver's own default is -1, "auto, disabled except SRIOV", so on bare
     # metal a hung card stays hung until the next reboot. Nobody is here to
