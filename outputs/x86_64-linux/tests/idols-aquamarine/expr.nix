@@ -16,9 +16,10 @@ in
   # The two Radeon AI PRO R9700 cards: driver and the IOMMU mode ROCm needs for multi-GPU.
   amdgpuDriverLoaded = builtins.elem "amdgpu" cfg.boot.kernelModules;
   iommuPassthrough = builtins.elem "iommu=pt" cfg.boot.kernelParams;
-  # This board's ACPI firmware cannot power the dGPU back on, and amdgpu throws
-  # the error away, so the card dies on its first idle resume (./ROCM.md, WA-032).
-  runtimePmDisabled = builtins.elem "amdgpu.runpm=0" cfg.boot.kernelParams;
+  bacoRequested =
+    lib.filter (lib.hasPrefix "amdgpu.runpm=") cfg.boot.kernelParams == [
+      "amdgpu.runpm=1"
+    ];
 
   # An unattended host recovers a hung card itself instead of waiting for a reboot.
   gpuRecoveryEnabled = builtins.elem "amdgpu.gpu_recovery=1" cfg.boot.kernelParams;

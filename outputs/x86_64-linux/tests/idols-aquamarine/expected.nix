@@ -2,7 +2,7 @@
   hostNameIsBare = true;
   amdgpuDriverLoaded = true;
   iommuPassthrough = true;
-  runtimePmDisabled = true;
+  bacoRequested = true;
   gpuRecoveryEnabled = true;
   deepCStatesAllowed = true;
   cpuEppConfigured = true;
