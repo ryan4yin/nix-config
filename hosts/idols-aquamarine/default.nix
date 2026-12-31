@@ -25,6 +25,7 @@ in
     ../../modules/nixos/watchdog.nix
     # disks
     ./disko-fs.nix
+    ./disko-cache.nix
 
     # hardware
     ./hardware-configuration.nix

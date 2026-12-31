@@ -120,5 +120,6 @@ in
   stateIsPersistent = cfg.fileSystems."/persistent".neededForBoot or false;
 
   # Install step 4 of ./README.md depends on this mapper name staying put.
-  luksMapperNamed = builtins.attrNames cfg.boot.initrd.luks.devices == [ "aqua-luks" ];
+  luksMapperNamed = cfg.boot.initrd.luks.devices ? aqua-luks;
+  cacheLuksMapperNamed = cfg.boot.initrd.luks.devices ? aquacache;
 }
