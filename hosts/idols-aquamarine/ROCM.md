@@ -123,6 +123,24 @@ tuning repository and no primary source ties it to it. **community-reported**
 longer capped; the old `processor.max_cstate=2` trade-off was removed for idle power, so re-check
 inference tail latency after that change.
 
+## BACO trial
+
+On 2026-12-30, generation 77 requested BACO with `amdgpu.runpm=1` on Linux 7.3.10. Both R9700s
+logged `Forcing BACO for runtime pm` and inference worked. With the model loaded, both runtime
+suspend counters still read zero at 15:29.
+[Linux 7.3.10](https://github.com/gregkh/linux/blob/v7.3.10/drivers/gpu/drm/amd/amdkfd/kfd_process.c#L1967-L1991)
+holds a runtime PM reference while a compute process is bound to a device.
+
+With 50–55 GB of VRAM in use across both cards and both GPUs reporting 0% busy, median combined GPU
+power was 12 W before the reboot (2,638 samples) and 10 W after (14 samples). Including CPU package
+power, the medians were 17.4 W and 16.4 W. The short second window and concurrent kernel upgrade
+from 7.3.7 prevent attributing a saving to BACO. These sensors exclude board and PSU losses.
+
+The second card logged three MES `INVALIDATE_TLBS` timeouts at 21:06 and 22:20. On 2026-12-31 at
+07:37:34 the first automatic system suspend stalled. The journal shows `PM: suspend entry (deep)`
+without a matching exit before the manual reboot. It does not identify the blocking device. Keep
+`amdgpu.runpm=0` until both GPU runtime resume and system suspend/resume have been verified.
+
 ## Kernel parameters and module options
 
 - `iommu=pt` — keep. AMD: "Systems with multiple GPUs may require iommu=pt … to prevent application
@@ -242,11 +260,10 @@ equivalent-generation consumer cards are "known to work", and never mentions
 
 ## What this repository does, and what is still open
 
-1. `hardware-amd-gpu.nix` requests BACO with `amdgpu.runpm=1`.
-   [Linux 7.3.7](https://github.com/gregkh/linux/blob/v7.3.7/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c#L629-L634)
-   selects it only on supported cards. ATPX callbacks can still fail with BACO on two-device systems
-   ([drm/amd #6221](https://gitlab.freedesktop.org/drm/amd/-/issues/6221)). If resume fails, boot
-   the previous generation with `amdgpu.runpm=0`.
+1. `hardware-amd-gpu.nix` disables GPU runtime PM (WA-032).
+   [Forcing BACO](https://github.com/gregkh/linux/blob/v7.3.7/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c#L629-L634)
+   can still leave ATPX callbacks active on two-device systems
+   ([drm/amd #6221](https://gitlab.freedesktop.org/drm/amd/-/issues/6221)).
 2. `iommu=pt` stays; `iommu=off` for P2P is a community claim with no AMD statement.
 3. Only `rocmPackages.clr.icd` goes into `hardware.graphics.extraPackages`: the `clr` that
    `hardware.amdgpu.opencl.enable` also adds puts its OpenCL 2.2 `libOpenCL.so.1` in
