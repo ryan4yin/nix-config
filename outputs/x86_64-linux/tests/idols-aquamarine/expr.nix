@@ -16,9 +16,9 @@ in
   # The two Radeon AI PRO R9700 cards: driver and the IOMMU mode ROCm needs for multi-GPU.
   amdgpuDriverLoaded = builtins.elem "amdgpu" cfg.boot.kernelModules;
   iommuPassthrough = builtins.elem "iommu=pt" cfg.boot.kernelParams;
-  bacoRequested =
+  runtimePmDisabled =
     lib.filter (lib.hasPrefix "amdgpu.runpm=") cfg.boot.kernelParams == [
-      "amdgpu.runpm=1"
+      "amdgpu.runpm=0"
     ];
 
   # An unattended host recovers a hung card itself instead of waiting for a reboot.

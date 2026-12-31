@@ -77,8 +77,8 @@ NPU/iGPU/CPU timings. A monitor plugged into the board's HDMI/DP ports still get
 (`multi-user.target`, no display manager) when SSH is unreachable.
 
 `iommu=pt` is set in [hardware-amd-gpu.nix](./hardware-amd-gpu.nix) because ROCm documents hangs on
-multi-GPU systems without IOMMU passthrough. The same file requests BACO for GPU runtime power
-management. [ROCM.md](./ROCM.md) describes the board's ATPX failure and the rollback setting.
+multi-GPU systems without IOMMU passthrough. The same file disables GPU runtime power management.
+[ROCM.md](./ROCM.md#baco-trial) records the suspend hang and idle power measurements.
 
 ## Disk layout
 

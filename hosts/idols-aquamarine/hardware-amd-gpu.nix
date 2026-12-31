@@ -22,8 +22,8 @@
     # https://rocm.docs.amd.com/projects/install-on-linux/en/latest/reference/system-requirements.html
     "iommu=pt"
 
-    # Request BACO because this board's ATPX power methods fail on resume (WA-032).
-    "amdgpu.runpm=1"
+    # ATPX failed on GPU resume and the BACO trial ended in a system suspend hang (WA-032).
+    "amdgpu.runpm=0"
 
     # The driver's own default is -1, "auto, disabled except SRIOV", so on bare
     # metal a hung card stays hung until the next reboot. Nobody is here to
