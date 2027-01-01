@@ -2,9 +2,8 @@
 
 ## Prove the transition can run
 
-Trace a record from source to destination. Identify the actor, path and permissions for export,
-transfer, restore, replay and reconciliation. Check direct service-to-service transfer before adding
-a staging copy. Establish where temporary data and privileges expire.
+Identify the actor and permissions for each operation. Establish when temporary access and copies
+expire and who verifies their removal.
 
 For each stage, identify the authoritative copy, readers, writers and the condition for advancing.
 Include jobs, retries, queues, webhooks and one-off imports. Check version compatibility in the
@@ -20,6 +19,9 @@ Measure from the agreed start of interruption until users can write again. Sum s
 the successful path, including validation. Overlap only independent work. For each failure point,
 include the time to restore service, verify it and reopen writes. If recovery time is unknown,
 require a timed rehearsal before promising the window. Forward and reverse durations can differ.
+
+Show `latest failure + recovery` against the deadline and `deadline - recovery` against the last
+check. After reordering steps, recalculate the last possible failure, including the switch itself.
 
 Cross-check the margin. The time by which recovery exceeds the deadline must equal the time by which
 rejection misses the safe abort point. If the two calculations disagree, recompute before giving a
