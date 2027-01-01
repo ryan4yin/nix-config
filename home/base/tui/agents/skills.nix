@@ -20,23 +20,8 @@ let
   upstream = {
     i-have-adhd = "${i-have-adhd}/skills/i-have-adhd";
     ponytail-review = "${ponytail}/skills/ponytail-review";
+    parallel-debugging = "${wshobson-agents}/plugins/agent-teams/skills/parallel-debugging";
     postmortem-writing = "${wshobson-agents}/plugins/incident-response/skills/postmortem-writing";
-  };
-
-  # Keep parallel investigations opt-in across agents, including Codex.
-  parallel = "${wshobson-agents}/plugins/agent-teams/skills/parallel-debugging";
-  parallelFiles = {
-    ".agents/skills/parallel-debugging/SKILL.md".text =
-      let
-        skill = builtins.readFile "${parallel}/SKILL.md";
-      in
-      assert lib.hasPrefix "---\n" skill;
-      "---\ndisable-model-invocation: true\n" + lib.removePrefix "---\n" skill;
-    ".agents/skills/parallel-debugging/references".source = "${parallel}/references";
-    ".agents/skills/parallel-debugging/agents/openai.yaml".text = ''
-      policy:
-        allow_implicit_invocation: false
-    '';
   };
 
   # humanizer's skill is its repository root, which also carries an AGENTS.md
@@ -49,9 +34,7 @@ in
 {
   assertions = [
     {
-      assertion = lib.all (
-        name: !(upstream ? ${name}) && name != "humanizer" && name != "parallel-debugging"
-      ) localNames;
+      assertion = lib.all (name: !(upstream ? ${name}) && name != "humanizer") localNames;
       message = "agents/skills and the upstream skill set define the same skill name";
     }
   ];
@@ -69,6 +52,5 @@ in
     // lib.mapAttrs' (
       name: path: lib.nameValuePair ".agents/skills/${name}" { source = path; }
     ) upstream
-    // parallelFiles
     // humanizerFiles;
 }
