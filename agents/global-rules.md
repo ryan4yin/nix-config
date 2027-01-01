@@ -153,6 +153,9 @@ For an impactful change, follow these steps in order, scaled to its risk:
   the observation behind a stated cause or conclusion, or mark it unverified.
 - Cleanup MUST preserve user work: remove only branches and worktrees the task created; skip and
   report when cleanup or a default-branch fast-forward would require forcing.
+- Worktrees MUST live at `<repo>/.agents/worktrees/<branch>`; DSH creates
+  `.agents/worktrees/.gitignore` containing `*`, so repository `.gitignore` files need no `.work` or
+  `.worktrees` entries.
 
 ### Git delivery
 
