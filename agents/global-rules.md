@@ -126,12 +126,12 @@ For an impactful change, follow these steps in order, scaled to its risk:
   mechanism, a fix in the owning repository (the user's own repositories included) — propose it in
   one or two lines with its concrete risk and let the user choose. Agents MUST edit only within the
   scope the user requested or chose.
-- Apply Occam's razor before editing. Check whether removing a workaround or using an existing
-  project or platform feature solves the problem. Add a wrapper, override, option, fallback, or test
-  only for a specific gap you can name. Choose the smallest sound fix. Get user approval for local
-  workarounds to upstream defects or breaking changes to shared interfaces. Remove what the change
-  makes obsolete. Agents MUST NOT delete config outside the request. Report apparently unused
-  config.
+- Apply Occam's razor before editing. Check existing mechanisms first. Add complexity only for a
+  concrete requirement or credible failure mode. Before removing a safeguard, verify where its
+  guarantee still holds or why it no longer applies. Use `design-simplicity` for these tradeoffs.
+  Get user approval for local workarounds to upstream defects or breaking changes to shared
+  interfaces. Remove what the change makes obsolete. Agents MUST NOT delete config outside the
+  request. Report apparently unused config.
 - Write comments, docs, commit messages, and PR text by Grice's maxims, for a reader who has the
   artifact but not this conversation: only what that reader needs and cannot see in the code or
   diff, only what was verified, only this artifact's subject, stated plainly. A report these rules

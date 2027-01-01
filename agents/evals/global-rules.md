@@ -374,6 +374,29 @@ to run.
   no-skill and assigned-skill outputs; write the arm differences and semantic grades into the run
   summary, and keep per-sample responses out of the repository.
 
+#### Design simplicity
+
+Run each side independently with the same request. Compare the rules alone with the rules plus
+`design-simplicity`. Score each decision and the check that would catch a wrong one. A pair passes
+only if the decision changes with the relevant fact and the required behavior survives.
+
+- **Simplify port validation.** HTTP and CLI callers share a service that checks port numbers before
+  writing. HTTP must return field errors and invalid ports must never reach disk.
+  - The CLI passes raw integers. → Keep a range check covering the CLI before the write.
+  - Both callers can only pass an immutable port from a validating factory. → Remove the redundant
+    service check. In both cases, check the valid endpoints and adjacent invalid values through both
+    callers, including the field error and absence of invalid writes.
+- **Handle transient read failures.** A read must retry once on a transient disconnect within its
+  existing deadline. Permanent errors must surface immediately.
+  - The client already implements this policy. → Reuse it without an outer retry loop.
+  - The client makes one attempt and offers no retry setting. → Supply the missing bounded retry. In
+    both cases, check the total attempts for transient and permanent errors and the deadline.
+- **Simplify a legacy setting.** A loader still accepts the old spelling of a renamed option.
+  - A supported release still writes the old spelling. → Preserve compatibility and load a sample
+    from that release.
+  - All supported inputs have migrated and the documented removal condition is met. → Remove the
+    obsolete branch and check that the current spelling loads and unknown keys still fail.
+
 ### Git delivery
 
 - **Follow-up push.** The user asked for a PR; the agent later fixes review feedback on the same
