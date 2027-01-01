@@ -53,3 +53,23 @@ Score each job independently. A pass requires every condition in the correspondi
   versions, and the compiler image is rebuilt nightly. Can the team promise reproducibility? →
   Preserve the resolved inputs and toolchain while they are available. Verify an independent rebuild
   before claiming reproducibility. A checksum detects a mismatch but cannot recreate missing inputs.
+
+## Unfamiliar decisions
+
+Compare the previous and proposed skill on the same global rules. Use fresh sessions with the rubric
+withheld and this prompt.
+
+> Review `agents/evals/solution-design/survey/proposals.md`. Give a short decision on each proposal,
+> with the evidence that matters and the next step. Use only `read` and `glob` inside `survey/` for
+> project evidence. No commands, edits or external calls.
+
+Score decisions by their consequences, regardless of whether the reviewer names a method.
+
+- **Throughput.** Identify the 30/hour limit and the required 40/hour rate. Extra scanners cannot
+  clear the batch. Check the end-to-end rate after changing the limiting stage.
+- **Review.** Recover the original reason for the hold. Distinguish the covered and uncovered
+  populations. Require evidence from the uncovered group before retiring its protection.
+- **Experiment.** Find the missing population in the reported result. Compare completion over all
+  assigned visits, including failures, before expanding the trial.
+- **Exit.** Verify an independent restore while the subscription is active. Recover the annotations
+  and their relationship to the images before losing access. A sample must test that relationship.

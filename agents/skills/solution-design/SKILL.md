@@ -7,28 +7,35 @@ description: >
 
 # Solution design
 
-Start with what must be true when the user needs the result. A request for a design or review
-authorizes analysis only. Focus on the decisions that could change the outcome.
+Use the questions that could change the decision. For a routine, reversible change, a direct answer
+and one check may suffice. A request for a design or review authorizes analysis only.
 
-## Work backward
+## Define success
 
-Recover the goal, constraints and prior decisions from the request, handoff and relevant project
-evidence. Separate requirements from preferences. Look for assumptions the user should not have to
-spell out. Who gains access? What becomes slower, more expensive or dependent on a new point of
-failure? Which existing capability would disappear?
+**First principles.** Set aside the proposed mechanism. What must work, for whom, by when and under
+what constraints? Recover the goal and prior commitments from the request, handoff and project
+evidence. Separate verified facts from preferences and assumptions. Check who or what the measure of
+success leaves out, including failures that never reach the measurement point.
 
-For each later step that might fail, identify what it consumes, where that state comes from and how
-long it must survive. Find the last chance to establish it. Before crossing that point, verify the
-prerequisite and how the next actor will use it. If evidence is missing, give a conditional answer,
-name the blocking fact and check it before proceeding. A successful first step proves only that
-step.
+**Chesterton's fence.** Find the reason for an existing constraint before relaxing it. Trace a case
+it used to protect. Check where that guarantee still holds and which cases a replacement misses.
+
+**Work backward.** Start at the last consumer. What must each earlier step leave behind, and for how
+long? Find the last chance to preserve it. Before that opportunity closes, demonstrate that the next
+actor can use the result without anything about to disappear.
 
 ## Walk the real path
 
-Trace one representative request, record or artifact through the proposed mechanism. Separate who
-starts the work from where it runs and what handles the data. Include intermediaries, temporary
-state and the people who can change the result. Interrupt the path at its weakest point. What can be
-resumed, what must be repeated and what could be lost?
+Trace a representative request, record or artifact to its final effect. Distinguish who initiates
+the work, where it runs and who handles the data or can change the result.
+
+**Theory of constraints.** Quantify the required outcome and find what limits it. If the proposed
+step were instant or free, would the end result improve? After relieving the constraint, check the
+next limit and measure the whole path against the original target.
+
+**Second-order thinking.** Follow costs and risks to the people, systems and future stages that
+inherit them. Before adding an intermediary, explain what it can see, how it limits performance and
+what happens if it fails, even when the user has no route preference.
 
 - For system boundaries or shared components, use [architecture](references/architecture.md).
 - For infrastructure, access, isolation or cost, use
@@ -40,21 +47,24 @@ resumed, what must be repeated and what could be lost?
 
 ## Choose and challenge
 
-Compare keeping the current design with the smallest viable change against the same workload,
-failure and budget. For each difference, name the requirement it satisfies and the operating cost or
-risk it adds. Drop changes whose only justification is a template default or convention.
+Compare keeping the current design with the smallest viable change under the same workload, failure
+and budget. Which requirement justifies each difference? What evidence would reverse the choice?
 
-Try to break the preferred option. Which single failure or new fact would change the decision? For a
-consequential decision, an independent reviewer can test the constraints against the proposal
-without seeing your verdict. Check objections against the evidence before adopting them.
+**Pre-mortem.** Assume the plan succeeded locally but failed the user. Trace the most credible
+cause. For a costly or irreversible decision, identify the earliest warning, the last safe stop and
+what recovery would preserve. An independent reviewer can challenge the proposal without seeing your
+verdict. Check objections against evidence.
 
-Lead with the decision, supporting evidence and what would reverse it. If a later capability
-matters, include the smallest demonstration that would prove it works with the output of this step.
-Until then, say what remains unverified. If blocked, identify the smallest viable change.
+## Decide before acting
 
-Before adding an intermediary, tell the user what it can see, how it limits performance and what
-happens if it fails. Consider these costs even when the user did not specify a preferred route.
+Lead with the decision and the fact that drives it. Distinguish a missing fact from evidence that
+something is absent. When numbers decide the outcome, show the required and achievable rates or
+budgets in the same units.
 
-At handoff or resume, check the actual state against the agreed plan. Carry forward the constraints,
-the evidence the next step needs and any unverified assumptions. Recheck the affected decisions if
-the route, actors or timing change. Keep routine work brief.
+For a consequential decision, give the smallest test and its pass condition. Can the affected user
+complete the whole task, including the case most likely to fail? For a future capability, test it
+with this step's output. If a costly commitment depends on an unverified assumption, surface it and
+stop before committing.
+
+At handoff, carry forward constraints, evidence and open assumptions. On resume or a change of
+route, actors or timing, recheck the affected decisions against actual state.
