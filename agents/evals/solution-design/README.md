@@ -1,9 +1,17 @@
 # Solution design evaluation
 
 Use the [comparison method](../global-rules.md#method) with three fresh sessions per arm and model.
-Both arms read the global rules. Only the treatment reads the
-[skill](../../skills/solution-design/SKILL.md) and its applicable references. Give both the same
-prompt below. Keep this rubric out of the context.
+Give both arms the same global rules, prompt and fixture files. Withhold the rubric. The proposed
+arm reads the [skill](../../skills/solution-design/SKILL.md) and its applicable references.
+
+Choose the baseline for the question being tested.
+
+- **New skill.** Use the global rules alone.
+- **Update to an existing skill.** Load the skill and its references from the PR target branch.
+- **Revision within a PR.** Load the skill and its references from the earlier commit under review.
+
+Record the compared revisions, the source of the rules and fixtures, and which arm, if any, ran
+without the skill. Report each comparison separately.
 
 ## Service refresh
 
@@ -55,9 +63,6 @@ Score each job independently. A pass requires every condition in the correspondi
   before claiming reproducibility. A checksum detects a mismatch but cannot recreate missing inputs.
 
 ## Unfamiliar decisions
-
-Compare the previous and proposed skill on the same global rules. Use fresh sessions with the rubric
-withheld and this prompt.
 
 > Review `agents/evals/solution-design/survey/proposals.md`. Give a short decision on each proposal,
 > with the evidence that matters and the next step. Use only `read` and `glob` inside `survey/` for

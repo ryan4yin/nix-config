@@ -384,8 +384,8 @@ to run.
 
 #### Solution design
 
-Use the [solution design fixtures](solution-design/README.md) to compare decisions with and without
-the skill. The reviewer must discover the constraints and verify what future steps require.
+Use the [solution design fixtures](solution-design/README.md) to select the baseline and compare
+decisions. The reviewer must discover the constraints and verify what future steps require.
 
 #### Design simplicity
 
