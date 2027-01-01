@@ -377,6 +377,11 @@ to run.
   no-skill and assigned-skill outputs; write the arm differences and semantic grades into the run
   summary, and keep per-sample responses out of the repository.
 
+#### Architecture design
+
+Use the [service refresh fixture](architecture-design/README.md) to compare architecture reviews
+with and without the skill. The reviewer must discover the decisions and operational constraints.
+
 #### Design simplicity
 
 Run each side independently with the same request. Compare the rules alone with the rules plus

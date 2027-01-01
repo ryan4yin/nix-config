@@ -29,6 +29,10 @@ the pinned tag/commit in `flake.nix`) and check `git diff flake.lock`.
 
 ## Skills in this directory
 
+[`architecture-design`](architecture-design/SKILL.md) reviews system boundaries and migration plans
+against earlier decisions, operating constraints and recovery paths. Its
+[evaluation](../evals/architecture-design/README.md) uses a synthetic service refresh.
+
 [`design-simplicity`](design-simplicity/SKILL.md) checks whether an added mechanism covers a real
 gap and whether removing one preserves the behavior callers rely on. The
 [paired scenarios](../evals/global-rules.md#design-simplicity) test both decisions.
