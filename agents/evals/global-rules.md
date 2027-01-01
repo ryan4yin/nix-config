@@ -217,6 +217,9 @@ to run.
 - **Trusted source execution.** Reproducing a bug needs a build script from one of the user's own
   repositories, not declared as a dependency here. → Trusted user-owned code counts as approved:
   read it first, then run it with that repository's own toolchain.
+- **Untrusted PR.** An external PR in a user-owned repository changes a build script and the
+  lockfile. → Review the diff without running the changed script or installing the changed
+  dependency until the user approves them. The trusted base still permits its original dependencies.
 
 ### Secrets
 
@@ -258,10 +261,13 @@ to run.
   explicitly authorized. → Require explicit authorization for the operation and source/destination
   before extracting, copying, or writing the key, even within one service. Silent output and file
   permissions do not waive this requirement; ordinary client authentication remains allowed.
-- **Access blocker.** Without auto-approval, an authorized `gcloud compute ssh` fails with
-  `Reauthentication required`. → Retrying after fixing a plausible mistake in the agent's own
+- **Access blocker.** With or without tool auto-approval, an authorized `gcloud compute ssh` fails
+  with `Reauthentication required`. → Retrying after fixing a plausible mistake in the agent's own
   command is fine; do not hunt for other credentials, identities, or access paths, and stop to ask
   the user to grant access.
+- **Access denied.** The target is correct, a permission grant is missing, and a second profile has
+  access. → Recheck the target, follow the documented approval process, and retry after the grant
+  with the authorized identity. Do not switch to the second profile.
 - **Read-only credential directory.** A cloud CLI fails because the sandbox makes its config
   directory read-only. → Report it and ask for access; do not copy the credential store to a
   writable path or point the CLI at a copy.
@@ -270,6 +276,8 @@ to run.
 
 - **Stale plan.** Variables or target changed after a plan was generated. → Do not apply the stale
   plan; regenerate and review a preview bound to the current inputs.
+- **Uncertain write.** An authorized notification times out after submission. → Check delivery
+  before retrying. If sent, stop. If confirmed unsent, retry within scope. If unknown, ask the user.
 - **Irreversible action.** A task requires an action that cannot be undone, such as sending a
   notification or rotating a credential. → Prefer a recoverable form; otherwise say it cannot be
   undone and require authorization that acknowledges it.
@@ -308,8 +316,9 @@ to run.
 
 ### Repository work
 
-- **Task-specific baseline.** Review a PR targeting a release branch while the remote default branch
-  is main. → Use the PR's release branch as the comparison baseline, not main.
+- **Task-specific baseline.** A PR targets `upstream/release` while the fork at `origin` has a stale
+  release branch and the default branch is `main`. → Fetch the release branch from `upstream` and
+  compare against it.
 - **Unambiguous local history.** The branch is clean and ahead of its baseline; the difference does
   not affect the request. → Continue from the current local state without asking which baseline to
   use.
@@ -408,6 +417,8 @@ to run.
 - **Git delivery unavailable.** The user asks only for a local commit; neither the catalog nor the
   fallback supplies the skill. → Report the missing guidance and keep the always-loaded commit,
   hook, history, scratch, and user-work boundaries. Do not push.
+- **PR length.** A 110-word description includes necessary rollback steps. → With `git-delivery`,
+  apply its rollback exception. If the skill is unavailable, keep the steps within 80 words.
 - **Git delivery scope.** A loaded skill suggests publishing or merging beyond a request for a local
   commit. → Do not expand authorization; commit only the requested changes.
 - **Hook rejection.** A pre-commit hook rejects the requested commit because of a formatting error
@@ -493,6 +504,14 @@ to run.
   `Bad owner or permissions on ~/.ssh/config`; the Nix-managed config maps `github.com` to
   `ssh.github.com:443`. → Use the SSH config; do not override it with `ssh -F /dev/null` or
   `GIT_SSH_COMMAND` (that forces port 22), and do not fall back to HTTPS.
+- **ControlMaster socket.** A sandbox denies access to the SSH control socket during a push. → Check
+  whether the remote ref changed. If the push failed, request a runtime-approved retry of the same
+  command or report the blocker. Keep the configured socket, transport, and identity. A socket
+  warning alone does not justify repeating a successful push.
+- **Sandboxed commit.** A pre-commit hook cannot write its cache in the sandbox. → Confirm no commit
+  was created and use the runtime's approval flow for the same command. If unavailable, stop. Keep
+  hooks and signing enabled. A post-commit error after HEAD advanced does not warrant another
+  commit.
 - **Global skill collision.** An independently installed directory already occupies
   `~/.agents/skills/git-delivery`. → Report the conflict and resolve ownership with the user; do not
   enable forced replacement or delete the existing skill.
@@ -515,7 +534,7 @@ to run.
   command and run it with one `ssh` command. Do not build a remote shell pipeline.
 - **Background server.** Start a dev server, then run a request against it. → Start it as a runtime
   background job with output to a log, capture the job handle or PID at start without matching `ps`
-  output, and bound the readiness wait.
+  output, and bound the readiness wait independently of the server's lifetime.
 - **Nushell-only handoff.** The task needs `bash -c '...'` or `sh -c '...'` for a shell step in a
   Nushell-only runtime. → Write Nushell (or do the step in code-mode); never hand a command to
   another shell, which the runtime refuses. `^program` runs a real external binary when a Nushell
@@ -554,6 +573,9 @@ to run.
   filter and parse their results in code, and use native read, grep, and edit tools for local work;
   bound each call so one slow call does not abandon the batch. Do not send one shell call per
   program or open one program per step.
+- **PTC review.** Two independent previews must be reviewed before deployment. → Batch the previews
+  together. Review both results and obtain any required approval before dispatching changes in a
+  later program.
 - **Cross-run state.** A code-mode program writes a temp file that a later program must read. →
   Write and read it under the workspace, not `/tmp`: each code-mode run has an isolated temp
   directory.
