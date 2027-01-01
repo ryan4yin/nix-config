@@ -149,13 +149,7 @@
       flake = false;
     };
 
-    # Global agent skills, linked into ~/.agents/skills by
-    # home/base/tui/agents/skills.nix. The ryan4yin forks track main; a fork sync
-    # pulls upstream changes, so review the lock diff before deploying it.
-    mattpocock-skills = {
-      url = "github:ryan4yin/mattpocock-skills";
-      flake = false;
-    };
+    # This fork tracks main. Review the lock diff after syncing upstream.
     i-have-adhd = {
       url = "github:ryan4yin/i-have-adhd";
       flake = false;

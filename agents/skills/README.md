@@ -12,28 +12,15 @@ Repository-scoped skills do not belong here; they live in the owning repository'
 
 ## Skills from flake inputs
 
-- **`mattpocock-skills`** —
-  [ryan4yin/mattpocock-skills](https://github.com/ryan4yin/mattpocock-skills) `main` (fork):
-  `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `prototype`, `research`,
-  `retro`, `setup-matt-pocock-skills`, `wayfinder`, `writing-for-agents`
 - **`i-have-adhd`** — [ryan4yin/i-have-adhd](https://github.com/ryan4yin/i-have-adhd) `main` (fork):
   `i-have-adhd`
 - **`humanizer`** — [blader/humanizer](https://github.com/blader/humanizer) `v3.1.0`: `humanizer`
 - **`ponytail`** — [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) `v5.1.0`:
   `ponytail-review`
 
-Dependencies travel together: `grill-with-docs` and `wayfinder` call `grilling` and
-`domain-modeling`; `wayfinder` also calls `research` and `prototype`, and points at
-`setup-matt-pocock-skills` for the issue-tracker convention; `retro` calls `writing-for-agents`.
-
-User-invoked skills (`disable-model-invocation: true`, plus `allow_implicit_invocation: false` in
-`agents/openai.yaml` for Codex) stay out of the model's skill catalog: `grill-with-docs`,
-`wayfinder`, `retro`, `setup-matt-pocock-skills`, and `i-have-adhd`. The global rules embed the
-i-have-adhd always-on snippet, so the skill is only needed for its full ruleset.
-
-The global rules take precedence over these skills. In particular, `wayfinder` defaults to GitHub
-issues and pushes research branches; both are GitHub writes that need authorization, and a public
-repository is the wrong place for an infrastructure decision map.
+The global rules embed the always-on snippet from `i-have-adhd`. Its full ruleset is user-invoked
+and stays out of the model's skill catalog (`disable-model-invocation: true` and, for Codex,
+`allow_implicit_invocation: false` in `agents/openai.yaml`).
 
 To update one: review the upstream diff as untrusted input, then `nix flake update <input>` (or move
 the pinned tag/commit in `flake.nix`) and check `git diff flake.lock`.

@@ -395,22 +395,6 @@
         "type": "github"
       }
     },
-    "mattpocock-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791543409,
-        "narHash": "sha256-NljCSZNI3sZ+vbCw7pRdrwR7try4BxOFp4gdjuWYtzs=",
-        "owner": "ryan4yin",
-        "repo": "mattpocock-skills",
-        "rev": "49dd158d1076134a641b33efb035946536778336",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ryan4yin",
-        "repo": "mattpocock-skills",
-        "type": "github"
-      }
-    },
     "microvm": {
       "inputs": {
         "nixpkgs": [
@@ -809,7 +793,6 @@
         "i-have-adhd": "i-have-adhd",
         "lanzaboote": "lanzaboote",
         "llm-agents": "llm-agents",
-        "mattpocock-skills": "mattpocock-skills",
         "microvm": "microvm",
         "my-asahi-firmware": "my-asahi-firmware",
         "mysecrets": "mysecrets",

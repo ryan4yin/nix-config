@@ -184,6 +184,6 @@ just eval-host <affected-host>
 just build-host <affected-host>
 ```
 
-An upstream PR review result proves only the selected nixpkgs packages and systems. It does not
-prove this flake's overlays, hardening wrappers, host configuration, or runtime behavior. Use
-`nix-config-debug` for failures and `nix-config-update` before changing a locked input.
+An upstream PR review result covers only the selected nixpkgs packages and systems. For a local
+failure, isolate the failing overlay, wrapper, host configuration, or runtime path. Use
+`nix-config-update` before changing a locked input.
