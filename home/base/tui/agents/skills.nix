@@ -1,10 +1,10 @@
 {
   config,
   lib,
-  mattpocock-skills,
   i-have-adhd,
   humanizer,
   ponytail,
+  wshobson-agents,
   ...
 }:
 let
@@ -17,29 +17,12 @@ let
     lib.filterAttrs (name: type: type == "directory") (builtins.readDir local)
   );
 
-  # Skills taken from flake inputs: name -> directory in the input. Dependencies
-  # travel together: grill-with-docs and wayfinder call grilling and
-  # domain-modeling, wayfinder also calls research and prototype and points at
-  # setup-matt-pocock-skills, and retro calls writing-for-agents.
-  upstream =
-    let
-      mp = "${mattpocock-skills}/skills";
-    in
-    {
-      diagnosing-bugs = "${mp}/engineering/diagnosing-bugs";
-      domain-modeling = "${mp}/engineering/domain-modeling";
-      grill-with-docs = "${mp}/engineering/grill-with-docs";
-      grilling = "${mp}/productivity/grilling";
-      prototype = "${mp}/engineering/prototype";
-      research = "${mp}/engineering/research";
-      retro = "${mp}/engineering/retro";
-      setup-matt-pocock-skills = "${mp}/engineering/setup-matt-pocock-skills";
-      wayfinder = "${mp}/engineering/wayfinder";
-      writing-for-agents = "${mp}/productivity/writing-for-agents";
-
-      i-have-adhd = "${i-have-adhd}/skills/i-have-adhd";
-      ponytail-review = "${ponytail}/skills/ponytail-review";
-    };
+  upstream = {
+    i-have-adhd = "${i-have-adhd}/skills/i-have-adhd";
+    ponytail-review = "${ponytail}/skills/ponytail-review";
+    parallel-debugging = "${wshobson-agents}/plugins/agent-teams/skills/parallel-debugging";
+    postmortem-writing = "${wshobson-agents}/plugins/incident-response/skills/postmortem-writing";
+  };
 
   # humanizer's skill is its repository root, which also carries an AGENTS.md
   # meant for its own contributors; link only the files the skill uses.

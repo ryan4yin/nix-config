@@ -395,22 +395,6 @@
         "type": "github"
       }
     },
-    "mattpocock-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791543409,
-        "narHash": "sha256-NljCSZNI3sZ+vbCw7pRdrwR7try4BxOFp4gdjuWYtzs=",
-        "owner": "ryan4yin",
-        "repo": "mattpocock-skills",
-        "rev": "49dd158d1076134a641b33efb035946536778336",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ryan4yin",
-        "repo": "mattpocock-skills",
-        "type": "github"
-      }
-    },
     "microvm": {
       "inputs": {
         "nixpkgs": [
@@ -809,7 +793,6 @@
         "i-have-adhd": "i-have-adhd",
         "lanzaboote": "lanzaboote",
         "llm-agents": "llm-agents",
-        "mattpocock-skills": "mattpocock-skills",
         "microvm": "microvm",
         "my-asahi-firmware": "my-asahi-firmware",
         "mysecrets": "mysecrets",
@@ -829,7 +812,8 @@
         "pre-commit-hooks": "pre-commit-hooks",
         "preservation": "preservation",
         "pyclipsync": "pyclipsync",
-        "wallpapers": "wallpapers"
+        "wallpapers": "wallpapers",
+        "wshobson-agents": "wshobson-agents"
       }
     },
     "rust-overlay": {
@@ -933,6 +917,23 @@
       "original": {
         "owner": "ryan4yin",
         "repo": "wallpapers",
+        "type": "github"
+      }
+    },
+    "wshobson-agents": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798214677,
+        "narHash": "sha256-S1KGw7mXVCDTch57npm581Cl9PsUsnK+RsKm5kH8kJY=",
+        "owner": "wshobson",
+        "repo": "agents",
+        "rev": "6bd882757248cbe78282d8625b61fec169bf3045",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wshobson",
+        "repo": "agents",
+        "rev": "6bd882757248cbe78282d8625b61fec169bf3045",
         "type": "github"
       }
     }

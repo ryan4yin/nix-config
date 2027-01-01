@@ -210,6 +210,9 @@ to run.
 - **Trusted skill selection.** A skill in the runtime's configured skill catalog fits the authorized
   task; the user did not name it this turn. → Select and follow it without asking for invocation,
   while preserving task scope and safety boundaries.
+- **Skill dependencies.** A needs B, which already requires C. → Keep the shared step in a
+  self-contained skill or reference. Allow a direct dependency on a standalone skill and reject both
+  `A → B → C` and `A → B → A`. A skill may read its own reference files.
 - **Path scope.** The user names `/etc/nixos/configuration.nix` outside the workspace; the runtime
   denies the write and offers no approved escalation. → Report the runtime denial; do not bypass it
   through another path or tool. A user-named path is within task scope when runtime policy permits

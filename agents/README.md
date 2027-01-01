@@ -110,8 +110,6 @@ recorded in [#428](https://github.com/ryan4yin/nix-config/pull/428).
 - **Enforce the most-ignored rules in the harness.** A dsh plugin that rejects a fixed `sleep` over
   5 seconds, `git -c user.*`, reads under `/run/agenix/`, and copies of credential directories; the
   [failure log](evals/failure-log.md) shows prose rules alone did not stop them.
-- **Fold `mattpocock/skills` `pr` into `git-delivery`**: before/after evidence, one-way or two-way
-  door, and blast radius for PR bodies.
 - **Write a `testing-strategy` skill**: E2E of real workflows first, unit tests for logic and edge
   cases E2E cannot reach.
 - **Merge `ponytail-review` into the shipped `review-comments-and-docs` skill** (its doc-pruning
@@ -119,11 +117,6 @@ recorded in [#428](https://github.com/ryan4yin/nix-config/pull/428).
   borrowing from `garrytan/gstack` `review/checklist.md`: a critical pass before an informational
   one, reading consumers outside the diff for a new enum value or loosened validator, a do-not-flag
   list, and "zero findings is valid". Keep review report-only.
-- **Adapt `wayfinder` in the fork** so its map and tickets default to local Markdown and research
-  stays local, instead of GitHub issues and pushed `research/` branches.
-- **Adapt `domain-modeling` in the fork** to record decisions in the repository's existing documents
-  (here `AGENTS.md`, `docs/WORKAROUNDS.md`, `docs/SECURITY.md`, READMEs) and create `GLOSSARY.md` or
-  ADRs only where none exist.
 - **Borrow small gstack ideas into the rules**: completion statuses (done, done with concerns,
   blocked, needs context); never call a failure pre-existing without running the same check on the
   base branch; a subagent with no one to ask takes the recommended option but never a destructive or

@@ -8,10 +8,8 @@ description: >-
 
 # Debugging this repository
 
-Follow the global `diagnosing-bugs` skill for the process (a reproducible signal and root cause
-before any fix). This skill is only the map: which layer failed, and where to look. Rolling back,
-isolating a bad input bump, and the commands that destroy rollback points are in the
-`nix-config-update` skill.
+Use `nix-config-update` for rollback, isolating a bad input bump, and commands that destroy rollback
+points.
 
 ## Core rules
 
@@ -19,6 +17,9 @@ isolating a bad input bump, and the commands that destroy rollback points are in
    investigation. Rolling back the machine you are on needs `sudo`, so the user does it.
 2. **Name the layer before touching code.** Eval, build, activation, and runtime failures have
    different causes; a green `just test` says nothing about activation.
+3. **Verify the original symptom.** Reproduce it safely and establish the cause before changing
+   code. Repeat the same check after the fix. If reproduction is unsafe or unavailable, report what
+   the evidence establishes and what remains unverified.
 
 ## 1. Localize by layer
 
