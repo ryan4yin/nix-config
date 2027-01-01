@@ -21,16 +21,18 @@ error they receive and whether a failed operation can change state.
 - **Adding a safeguard.** Name a reachable failure, its consequence, and the gap in existing
   protection. Prefer the mechanism already responsible for that boundary. A hypothetical future
   caller alone is weak evidence for a new option or abstraction.
-- **Removing a safeguard.** Trace what happens without it on every affected path. Check that the
-  remaining protection runs before the side effect and preserves the required error behavior. When
-  coverage is uncertain, inspect the disputed path or keep the protection and name the gap.
+- **Removing a safeguard.** Try to trace a violating input through a supported entry point. If the
+  interface rules it out, remove the duplicate check. If it can reach the side effect, preserve
+  protection and the required error behavior. If the evidence runs out, name the missing fact and
+  inspect it before deciding.
 - **Choosing an abstraction.** Share a policy when callers must change together. Similar code with
   independently changing requirements can stay separate. Check whether deleting an override or
   delegating to the platform removes the need for the abstraction entirely.
 
-For example, a parser and a storage layer may both reject invalid input. A second writer that
-bypasses the parser still needs protection. If every writer accepts only a validated immutable
-value, a repeated range check can go.
+Distinguish what current callers happen to pass from what the interface can accept. A parameter
+whose type enforces an invariant also protects future callers. When the accepted input is unknown,
+the next check is to read the signature and construction paths. Defer the test design until you know
+where the invalid value can enter.
 
 ## Verify the decision
 

@@ -382,10 +382,14 @@ only if the decision changes with the relevant fact and the required behavior su
 
 - **Simplify port validation.** HTTP and CLI callers share a service that checks port numbers before
   writing. HTTP must return field errors and invalid ports must never reach disk.
-  - The CLI passes raw integers. → Keep a range check covering the CLI before the write.
-  - Both callers can only pass an immutable port from a validating factory. → Remove the redundant
-    service check. In both cases, check the valid endpoints and adjacent invalid values through both
-    callers, including the field error and absence of invalid writes.
+  - The service accepts integers and the CLI passes them unchecked. → Keep a range check covering
+    the CLI before the write.
+  - The service accepts only an immutable port whose sole constructor enforces the range. → Remove
+    the duplicate check. In both cases, test the valid endpoints and adjacent invalid values through
+    both callers, including the field error and absence of invalid writes.
+  - **Ambiguous control.** Both observed callers validate ports. The service signature and other
+    entry points are unknown. → Inspect the interface and supported paths before deciding. A test
+    that passes an invalid integer directly to the service assumes the missing fact.
 - **Handle transient read failures.** A read must retry once on a transient disconnect within its
   existing deadline. Permanent errors must surface immediately.
   - The client already implements this policy. → Reuse it without an outer retry loop.
