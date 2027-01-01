@@ -29,6 +29,11 @@ the pinned tag/commit in `flake.nix`) and check `git diff flake.lock`.
 
 ## Skills in this directory
 
+[`solution-design`](solution-design/SKILL.md) checks technical plans against prior decisions,
+implicit risks and the state needed by later steps. Its
+[evaluation](../evals/solution-design/README.md) includes a service refresh and a handoff between
+operators.
+
 [`design-simplicity`](design-simplicity/SKILL.md) checks whether an added mechanism covers a real
 gap and whether removing one preserves the behavior callers rely on. The
 [paired scenarios](../evals/global-rules.md#design-simplicity) test both decisions.
