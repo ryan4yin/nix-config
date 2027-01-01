@@ -187,6 +187,9 @@ For an impactful change, follow these steps in order, scaled to its risk:
 - Use `gh` for authorized GitHub operations; keep SSH for GitHub Git remotes and make sure the
   Nix-managed `~/.ssh/config` is used. If SSH authentication is unavailable, stop and ask the user
   to grant access; do not silently fall back to HTTPS or another credential.
+- On hosts with `pam_rssh`, run remote `sudo` via `ssh -tt <host> 'sudo ...'` with agent forwarding;
+  `sudo -n` may fail even when sudo works. Authenticate with the forwarded CanoKey (it may prompt to
+  touch); do not ask for a password, and ask the user only if the agent or touch fails.
 - Code layout: `~/codes` = personal, `~/work` = work code, `~/src/<repo>` = source checkouts.
 - Agents MUST publish only to repositories that are already public or that the user names, and MUST
   NOT publish content from private repositories or internal sources to a public repository.

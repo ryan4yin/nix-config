@@ -27,4 +27,5 @@
   rootIsTmpfs = true;
   stateIsPersistent = true;
   luksMapperNamed = true;
+  cacheLuksMapperNamed = true;
 }
