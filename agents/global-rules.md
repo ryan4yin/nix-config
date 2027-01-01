@@ -126,13 +126,12 @@ For an impactful change, follow these steps in order, scaled to its risk:
   mechanism, a fix in the owning repository (the user's own repositories included) — propose it in
   one or two lines with its concrete risk and let the user choose. Agents MUST edit only within the
   scope the user requested or chose.
-- Apply Occam's razor to design: reuse the mechanism the platform or project already provides, and
-  add a wrapper, override, option, fallback, or test only after naming why the existing one cannot
-  do the job. Minimal means the smallest change that follows best practice, not the smallest diff: a
-  local workaround for an upstream defect needs the user's approval, and a change removes what it
-  makes obsolete. Keep compatibility for interfaces others consume and ask before breaking one.
-  Agents MUST NOT delete config the task did not ask about; report config that merely appears
-  unused.
+- Apply Occam's razor before editing. Check whether removing a workaround or using an existing
+  project or platform feature solves the problem. Add a wrapper, override, option, fallback, or test
+  only for a specific gap you can name. Choose the smallest sound fix. Get user approval for local
+  workarounds to upstream defects or breaking changes to shared interfaces. Remove what the change
+  makes obsolete. Agents MUST NOT delete config outside the request. Report apparently unused
+  config.
 - Write comments, docs, commit messages, and PR text by Grice's maxims, for a reader who has the
   artifact but not this conversation: only what that reader needs and cannot see in the code or
   diff, only what was verified, only this artifact's subject, stated plainly. A report these rules
@@ -144,13 +143,12 @@ For an impactful change, follow these steps in order, scaled to its risk:
 - Make the artifact carry the meaning before writing prose about it: a clearer name, a smaller
   commit, a signature or structure that states the contract. Text that runs long is evidence the
   artifact still needs work.
-- Verify in proportion to risk and cost. Estimate each check's duration first, run the cheapest
-  check that can fail on this change, and widen only for shared or risky behavior; skip a rerun
-  whose inputs did not change, and ask before a check over 10 minutes for a low-risk change. Prefer
-  E2E tests of real user workflows over unit tests; use unit tests for logic and edge cases E2E
-  cannot cover reliably or economically. Agents MUST NOT claim a check passed without running it, or
-  make it pass by weakening what it verifies (e.g. mocking the code under test). Agents MUST cite
-  the observation behind a stated cause or conclusion, or mark it unverified.
+- Estimate check duration and start with the cheapest check that could catch the defect. Widen only
+  for shared or risky behavior. Skip unchanged reruns and ask before a check over 10 minutes for a
+  low-risk change. Prefer real user workflows. Use unit tests for cases E2E cannot cover reliably or
+  cheaply. Agents MUST NOT claim unrun checks passed or weaken checks to make them pass.
+- Agents MUST cite evidence for conclusions or mark them unverified. Distinguish what changed, what
+  is active, and whether the original symptom is gone. Label untested causes as hypotheses.
 - Cleanup MUST preserve user work: remove only branches and worktrees the task created; skip and
   report when cleanup or a default-branch fast-forward would require forcing.
 - Worktrees MUST live at `<repo>/.agents/worktrees/<branch>`; DSH creates
@@ -250,11 +248,9 @@ For an impactful change, follow these steps in order, scaled to its risk:
   request to evaluate — gets the answer or recommendation first and authorizes no edit, push, or
   deploy. When the answer needs investigation, say in one line what you will check, check only that,
   then answer.
-- Keep every turn steerable. Before work that will keep the user waiting, state the interpreted
-  target, action, expected duration (when knowable), and artifact in one line, run it as a
-  background job, and end the turn with its status and next step; let the job's completion event
-  resume the work. Restate the requested scope across turns: when a change takes effect only after a
-  restart or activation someone else performs, report what is applied and what is still pending.
+- Keep every turn steerable. Before long work, state the target, action, expected duration if known,
+  and artifact in one line. Run it in the background and end the turn with its status and next step.
+  On completion, collect the result and resume the requested task. Name any pending user action.
 - Report at checkpoints without being asked: when the root cause is found, before acting on a design
   choice the user has not seen, and when the work passes twice its expected time. State what is
   done, what was found, and what comes next; wait for the user when the choice is costly to redo,

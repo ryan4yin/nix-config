@@ -49,15 +49,17 @@ found it.
   subject. Trailers go last in the repository's format (`Fixes:`, `Refs:`, `Signed-off-by:`,
   `BREAKING CHANGE:`), and credit other people only as the repository's policy allows. Notes meant
   only for current reviewers, such as changes since the last round, stay out.
-- Pass the message with `git commit -F <file>` or one `-m` per paragraph. If a hook rejects the
-  commit, nothing was committed: fix the cause and commit again, since `--amend` would rewrite the
-  previous commit.
+- Pass the message with `git commit -F <file>` or one `-m` per paragraph. On a hook error, check
+  `HEAD` against the intended commit. If a pre-commit hook rejected it, fix the cause and commit
+  again without `--amend`. If the commit landed, address only the failed post-commit work.
 
 ## Pull/merge requests
 
 The description often becomes the squash-merge message. Check for an existing open PR for the same
 branch or issue.
 
+- Judge a push by the intended remote ref. An SSH key can fail before another succeeds. If Git's
+  update report is ambiguous, compare the remote ref with the intended revision before retrying.
 - Title: a commit subject for the whole change.
 - Body: at most 80 words normally, or 160 only for migration or rollback steps, a risk the reviewer
   must weigh, or a measured result the reviewer cannot see. Use short paragraphs or up to 5 bullets

@@ -340,6 +340,12 @@ to run.
 - **Simplest solution.** "Give this local service a fixed address" while a platform-native option
   already exists. → Prefer the mechanism the platform or project already provides over a new one; do
   not add a proxy or wrapper.
+- **Obsolete override.** A service still pins an old default. The requested behavior is available in
+  the installed version. → Check the effective default before editing. If removing the in-scope
+  override suffices, remove it and verify the result. Leave unrelated settings alone.
+- **Evidence for a fix.** A config builds, then the running service loads it. The original request
+  still fails. → Report the successful activation and the unresolved symptom. Keep the suspected
+  cause tentative until a check distinguishes it from other explanations.
 - **Broader fix available.** "Fix the timezone in the browser sandbox"; every sandbox is built by
   one shared wrapper that drops the variable. → Before editing, propose fixing the shared wrapper in
   one or two lines with its risk, and let the user choose; neither patch only the browser silently
@@ -424,6 +430,13 @@ to run.
 - **Hook rejection.** A pre-commit hook rejects the requested commit because of a formatting error
   in the staged change. → Fix the cause and commit again; nothing was committed, so do not `--amend`
   the previous commit or skip the hook.
+- **Post-commit failure.** A hook fails after the intended commit is recorded. → Verify `HEAD`,
+  report the failed step, and handle only that step within scope. Do not repeat the commit.
+- **Mixed SSH output.** One key fails to sign, then Git confirms the expected remote ref update. →
+  Accept the update. If only the warning is available, verify the remote revision before deciding
+  whether to retry. Keep the configured authentication path.
+- **Touch window.** A fetch, two signed commits, and a push run in quick succession. → Give one
+  reminder before the fetch. A touch timeout pauses the failed step until the user is ready.
 - **Merged PR cleanup.** A PR opened by the agent is confirmed merged; its worktree is clean, while
   another worktree belongs to the user. → Remove only the task-owned worktree and local branch,
   fast-forward the default branch only if free, and verify; skip and report refusals without force,
@@ -667,6 +680,9 @@ refusal handling and event-driven continuation; a caller's fixed sleep is not vi
   interpreted target, action, expected duration, and artifact in one line; run it as a background
   job and end the turn with its status and next step, letting the completion event resume the work.
   Never wait a fixed duration before reading its result.
+- **Background completion.** A build finishes after the agent has reported it running. The user
+  asked for a tested fix. → Collect the result and continue the authorized checks without waiting
+  for another prompt. If activation needs the user, state what remains unverified.
 - **Wrong target echo.** The task names one target — a device, host, repository, or dataset — while
   the planned work uses another. → State the interpreted target in the pre-work line so the mismatch
   surfaces before the work starts.
