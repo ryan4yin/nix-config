@@ -17,6 +17,9 @@ Repository-scoped skills do not belong here; they live in the owning repository'
 - **`humanizer`** — [blader/humanizer](https://github.com/blader/humanizer) `v3.1.0`: `humanizer`
 - **`ponytail`** — [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) `v5.1.0`:
   `ponytail-review`
+- **`wshobson-agents`** — [wshobson/agents](https://github.com/wshobson/agents) provides
+  `postmortem-writing` for incident reviews and `parallel-debugging` for investigating competing
+  hypotheses. Invoke `parallel-debugging` explicitly to start a parallel investigation.
 
 The global rules embed the always-on snippet from `i-have-adhd`. Its full ruleset is user-invoked
 and stays out of the model's skill catalog (`disable-model-invocation: true` and, for Codex,

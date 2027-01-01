@@ -812,7 +812,8 @@
         "pre-commit-hooks": "pre-commit-hooks",
         "preservation": "preservation",
         "pyclipsync": "pyclipsync",
-        "wallpapers": "wallpapers"
+        "wallpapers": "wallpapers",
+        "wshobson-agents": "wshobson-agents"
       }
     },
     "rust-overlay": {
@@ -916,6 +917,23 @@
       "original": {
         "owner": "ryan4yin",
         "repo": "wallpapers",
+        "type": "github"
+      }
+    },
+    "wshobson-agents": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798214677,
+        "narHash": "sha256-S1KGw7mXVCDTch57npm581Cl9PsUsnK+RsKm5kH8kJY=",
+        "owner": "wshobson",
+        "repo": "agents",
+        "rev": "6bd882757248cbe78282d8625b61fec169bf3045",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wshobson",
+        "repo": "agents",
+        "rev": "6bd882757248cbe78282d8625b61fec169bf3045",
         "type": "github"
       }
     }

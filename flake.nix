@@ -163,6 +163,10 @@
       url = "github:DietrichGebert/ponytail/v5.4.0";
       flake = false;
     };
+    wshobson-agents = {
+      url = "github:wshobson/agents/6bd882757248cbe78282d8625b61fec169bf3045";
+      flake = false;
+    };
     ########################  My own repositories  #########################################
 
     # my private secrets, it's a private repository, you need to replace it with your own.
