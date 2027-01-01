@@ -80,6 +80,11 @@ for disclosure of AI-assisted contributions:
 
 ## Security
 
+This repository is public. Agents MUST NOT include private personal or confidential company
+information in files, paths, commit messages, PRs, or issues. Use synthetic examples in place of
+internal identifiers, private infrastructure details, and raw logs or conversations. If unsure
+whether something is public, ask before including it.
+
 Security architecture, control limitations, rollout checks, and prioritized work are documented in
 [SECURITY.md](./docs/SECURITY.md). Keep it consistent with changes to security boundaries or
 defaults.
@@ -131,7 +136,7 @@ them in their skill catalog). `agents/` without the dot holds the global rules a
 ## Related Repositories
 
 When a change here affects one of these, make both edits in the same task, one branch or PR per
-repository, and cross-link them — no need to be told.
+repository. Cross-link changes only when the links and their context reveal no private information.
 
 - `~/codes/k8s-gitops` — Flux cluster state for the k3s cluster whose hosts are defined in
   `hosts/k8s` and `hosts/12kingdoms-youko` (NFS golden store, kube-vip block, `br0`). Host

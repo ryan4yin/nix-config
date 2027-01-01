@@ -40,6 +40,10 @@ the pinned tag/commit in `flake.nix`) and check `git diff flake.lock`.
 
 ## Skills in this directory
 
+[`design-simplicity`](design-simplicity/SKILL.md) checks whether an added mechanism covers a real
+gap and whether removing one preserves the behavior callers rely on. The
+[paired scenarios](../evals/global-rules.md#design-simplicity) test both decisions.
+
 `git-delivery` is maintained here rather than pulled from an input: commit messages, PR text, review
 replies, and cleanup after merge, all following the target repository's conventions. Edit it in
 place; the change reaches the next agent session without a switch.

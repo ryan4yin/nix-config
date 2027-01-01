@@ -5,6 +5,26 @@ and scenario work goes where it pays. Each review adds a dated section. Keep it 
 session content, private repository, host, or person names. Concrete cases become
 [scenarios](global-rules.md); the counts stay here.
 
+## 2026-11-10 to 2027-01-01
+
+The review covered 241 new top-level DSH sessions and 5,795 user messages since `96fc0e35`,
+excluding the review itself. Three long sessions accounted for 75% of messages after the December 24
+update. Counts below are distinct sessions and can overlap.
+
+| Observed sequence                                                                 | Sessions |
+| --------------------------------------------------------------------------------- | -------: |
+| SSH control socket error with a read-only filesystem                              |       52 |
+| SSH signing warning alongside a Git ref update with no explicit failure           |       21 |
+| User challenged complexity and the reply discussed simplification                 |       21 |
+| User challenged a conclusion and the reply suggested missing evidence or a mix-up |       18 |
+| Edits before and after a request to simplify                                      |       11 |
+| The next shell command disabled connection sharing after a read-only socket error |        8 |
+| A fixed sleep over five seconds immediately preceded a status command             |        4 |
+
+Tool counts use command patterns and excerpts of results. A warning alone cannot establish a failed
+push. Feedback counts use phrase matches across adjacent messages and edits. They flag possible
+rework. The previous review used manual checks, so the counts cannot be compared directly.
+
 ## 2026-10-18 to 2026-11-10
 
 267 sessions and about 3,500 user messages, mostly on `deepseek-flash`, `claude-opus-5-5`, and
