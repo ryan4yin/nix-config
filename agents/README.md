@@ -56,8 +56,11 @@ mechanics in the project's instructions, and a rule belongs here only when it ap
   case.
 - Keep authorization, trust, and secret-handling boundaries always loaded. Put command examples and
   task-specific procedures in reference docs or skills.
-- Review the net growth and remove repetition. Brevity must preserve the boundary; verify both the
-  prohibited action and the authorized action still behave as intended.
+- Keep `global-rules.md` at or below 3,000 words. Run `just check-agents` locally; CI runs
+  `scripts/check_agent_rules.py` directly on pull requests and `main` pushes. When a new rule would
+  exceed it, shorten the rule or move procedure into a skill or reference instead of raising the
+  cap. Brevity must preserve the boundary; verify both the prohibited action and the authorized
+  action still behave as intended.
 
 The writing and design rules name Grice's maxims and Occam's razor and state the boundary beside
 each name. The name recruits what the model already knows about the principle; the boundary fixes
@@ -124,8 +127,8 @@ recorded in [#428](https://github.com/ryan4yin/nix-config/pull/428).
 - **Use progressive disclosure for large repo skills.** `nix-config-umu-game` (~3.5k tokens) keeps
   its troubleshooting inline; move it to a reference file. Lower priority: `nix-config-secrets` §7
   and `nixpkgs-review` §3.
-- **Budget the always-loaded context in CI**: cap skill description length and rules size, as gstack
-  does for its catalog.
+- **Cap skill descriptions**: the rules size is checked by `just check-agents` and CI; apply a
+  similar budget to always-loaded skill descriptions.
 - **MCP servers** are still configured by hand per harness; they could come from the same Nix
   source, though config formats differ per client. Reference: `mirkolenz/infra`
   `options/home-manager/agents.nix`.

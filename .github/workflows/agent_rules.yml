@@ -1,0 +1,34 @@
+name: Agent Rules Budget
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "agents/global-rules.md"
+      - "scripts/check_agent_rules.py"
+      - "scripts/tests/test_check_agent_rules.py"
+      - ".github/workflows/agent_rules.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "agents/global-rules.md"
+      - "scripts/check_agent_rules.py"
+      - "scripts/tests/test_check_agent_rules.py"
+      - ".github/workflows/agent_rules.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  budget:
+    name: Check always-loaded agent rules
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Run checker unit tests
+        run: python3 -m unittest scripts/tests/test_check_agent_rules.py
+      - name: Check rules size
+        run: python3 scripts/check_agent_rules.py

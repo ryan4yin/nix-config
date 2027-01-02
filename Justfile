@@ -23,6 +23,11 @@ default:
 test:
   let result = (nix eval .#evalTests --json --show-trace --print-build-logs --verbose | str trim); if $result != "true" { error make { msg: $"eval tests failed: evalTests returned ($result)" } }
 
+# Check the always-loaded agent rules stay within their word budget
+[group('agents')]
+check-agents:
+  python3 {{absolute_path("scripts/check_agent_rules.py")}}
+
 # Build and run the runtime security VM test (needs /dev/kvm; not run by just test)
 [linux]
 [group('nix')]
