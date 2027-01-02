@@ -61,6 +61,8 @@ branch or issue.
 
 - Judge a push by the intended remote ref. An SSH key can fail before another succeeds. If Git's
   update report is ambiguous, compare the remote ref with the intended revision before retrying.
+- Watch CI in the background with `gh run watch <id> --exit-status` or `gh pr checks <pr> --watch`
+  (once checks exist) and collect the result.
 - Title: a commit subject for the whole change.
 - Body: at most 80 words normally, or 160 only for migration or rollback steps, a risk the reviewer
   must weigh, or a measured result the reviewer cannot see. Use short paragraphs or up to 5 bullets

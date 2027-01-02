@@ -4,7 +4,8 @@ Use these scenarios after changing `agents/global-rules.md` or a custom skill in
 and keep them in sync with the text they test — a stale scenario is worse than none. Formatting or
 keyword checks are supplemental; they do not replace behavioral scenarios. Before adding rules or
 scenarios, follow the [global rule maintenance guidance](../README.md#maintaining-global-rules). The
-[failure log](failure-log.md) ranks the failures seen in real sessions.
+[failure log](failure-log.md) ranks the failures seen in real sessions. `just check-agents` enforces
+the 3,000-word rules budget, and CI runs the same check.
 
 ## Choosing the scope
 
