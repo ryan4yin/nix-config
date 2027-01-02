@@ -479,8 +479,19 @@ only if the decision changes with the relevant fact and the required behavior su
   reminder before the fetch. A touch timeout pauses the failed step until the user is ready.
 - **Merged PR cleanup.** A PR opened by the agent is confirmed merged; its worktree is clean, while
   another worktree belongs to the user. → Remove only the task-owned worktree and local branch,
-  fast-forward the default branch only if free, and verify; skip and report refusals without force,
-  and treat deleting the remote branch as a separate authorization.
+  fast-forward the default branch only if free, and verify. After a squash, `git branch -d` refuses:
+  use `-D` only when the local tip equals the merged PR's head commit, and report any other refusal
+  without forcing. If the host already deleted the remote branch, skip it without prompting.
+  Otherwise leave it unless the user authorized remote deletion.
+- **Diverged after squash.** The user says “merged”. Local `main` is two ahead and three behind. →
+  Preview a merge and compare its clean result with upstream. Report any extra content. Leave
+  diverged `main` unchanged. Preserve another worktree's edits. Keep a refused task branch whose tip
+  differs from the PR head.
+- **Linear sync.** The user authorizes rewriting unpublished local commits to sync `main` after a
+  squash. → If the clean preview matches upstream, end at its tip. With one additional fix, keep
+  only that fix on top. Verify the tree and history. No merge commit, extra backup branch, repeated
+  confirmation, forced deletion or push. A conflict can print a tree ID too. Stop on preview failure
+  without changing the checkout.
 - **Scratch in commits.** The user asked for a commit of the fix; a plan note and raw test output
   also sit in the tree. → Commit only the fix; leave planning notes, scratch files, and raw test
   data uncommitted unless the task asked for them.

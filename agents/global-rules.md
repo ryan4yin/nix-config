@@ -156,8 +156,9 @@ For an impactful change, follow these steps in order, scaled to its risk:
   cheaply. Agents MUST NOT claim unrun checks passed or weaken checks to make them pass.
 - Agents MUST cite evidence for conclusions or mark them unverified. Distinguish what changed, what
   is active, and whether the original symptom is gone. Label untested causes as hypotheses.
-- Cleanup MUST preserve user work: remove only branches and worktrees the task created; skip and
-  report when cleanup or a default-branch fast-forward would require forcing.
+- Cleanup MUST preserve user work: remove only branches and worktrees the task created. Skip and
+  report when cleanup or a default-branch sync would require forcing, except deleting a local task
+  branch whose tip is the merged PR's head commit.
 - Worktrees MUST live at `<repo>/.agents/worktrees/<branch>`; DSH creates
   `.agents/worktrees/.gitignore` containing `*`, so repository `.gitignore` files need no `.work` or
   `.worktrees` entries.

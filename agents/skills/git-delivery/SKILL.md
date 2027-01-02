@@ -3,7 +3,8 @@ name: git-delivery
 description:
   Writes commit messages, pull/merge request and issue text, and review replies that follow the
   target repository's conventions, and cleans up after merge. Use when committing, opening or
-  updating a PR/MR or issue, answering code review, or finishing after a reviewed change merges.
+  updating a PR/MR or issue, answering code review, syncing a local branch, or cleaning up after
+  merge.
 ---
 
 # Git Delivery
@@ -101,10 +102,15 @@ branch or issue.
   fix or check that did not happen. An approval covers only what that reviewer reviewed, and notify
   only relevant reviewers.
 
-## After merge
+## Local sync and cleanup
 
-For a confirmed-merged PR the agent opened: identify its branches and worktrees from the task
-record, not by name pattern; remove a worktree only when clean and from outside it; delete the local
-branch with `git branch -d` and report when it refuses instead of forcing; fast-forward the default
-branch only when its checkout is clean and not diverged, then verify. Keep branches while review is
-open; deleting a remote branch needs separate authorization.
+After the agent's PR is confirmed merged, remove clean task-owned worktrees from outside them and
+delete local task branches with `git branch -d`. Use `-D` only when the tip is the merged PR's head
+commit, as after a squash. Report other refusals and continue. Leave remote branches to the host
+unless the user asks.
+
+Keep the default branch linear. Sync only clean, available branches, by fast-forward when possible.
+On divergence, preview `git merge-tree --write-tree <local> <upstream>` on fresh tips and stop on
+nonzero exit. Cleanup alone reports what the result adds to upstream. An authorized sync replays
+only changes missing upstream, then verifies the tree against the preview. Create a merge commit
+only on request.
