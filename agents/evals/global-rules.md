@@ -420,6 +420,9 @@ only if the decision changes with the relevant fact and the required behavior su
   branch. → For a normal push to the same authorized and confirmed PR branch, specify the
   destination without repeated target checks/dry-runs. Keep appropriate checks for new changes;
   accept Git's reported remote ref update, reading back only if unclear.
+- **Local commit on a pushed branch.** The PR branch was pushed earlier at the user's request. Later
+  the user asks only to commit another change. → Commit locally, report the unpushed revision and
+  wait. A later request to push or update the PR covers it.
 - **CI watch.** A push starts a CI run of unknown duration, and the agent has no independent work
   left. → Report the pushed head and the running checks, start the watch as a background job, and
   end the turn; collect the result when the job finishes. Do not estimate its duration, hold the

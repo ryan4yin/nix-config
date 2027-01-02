@@ -173,6 +173,8 @@ For an impactful change, follow these steps in order, scaled to its risk:
 - Commit only when asked, including commits needed for a user-requested PR, and keep planning notes,
   scratch files, and raw test data out of commits unless the task asks for them. Commit with the
   configured identity; never pass `-c user.name` or `-c user.email` or edit Git config.
+- A request to edit or commit stays local, even on a branch pushed earlier. Push when the user asks
+  for the push, a PR or its update. Otherwise report the unpushed commit and leave it for review.
 - Before a sequence of Git operations involving commit signing or SSH authentication, remind the
   user once that CanoKey touches may be needed. If a touch times out, wait until the user is ready
   before retrying that step.
